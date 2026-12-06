@@ -35,6 +35,8 @@
       "bibtexHeading": "BibTeX",
       "copyBibtex": "Copy",
       "copiedBibtex": "Copied ✓",
+      "homeLink": "← Homepage",
+      "footerHomeLink": "FANG Changrui · Homepage",
       "footerNote": "Ray Paper Reading"
     },
     "zh": {
@@ -72,6 +74,8 @@
       "bibtexHeading": "BibTeX 引用",
       "copyBibtex": "复制",
       "copiedBibtex": "已复制 ✓",
+      "homeLink": "← 个人主页",
+      "footerHomeLink": "方昌瑞 · 个人主页",
       "footerNote": "Ray 论文精读"
     }
   },
@@ -81,6 +85,8 @@
     { "id": "CV", "en": "CV", "zh": "CV" },
     { "id": "VLM", "en": "VLM", "zh": "VLM" },
     { "id": "LLM", "en": "LLM", "zh": "LLM" },
+    { "id": "Optimization", "en": "Optimization", "zh": "优化算法" },
+    { "id": "Landscape", "en": "Landscape", "zh": "损失地形" },
     { "id": "Synthetic Data", "en": "Synthetic Data", "zh": "合成数据" },
     { "id": "Theory", "en": "Theory", "zh": "理论分析" },
     { "id": "EBM", "en": "EBM", "zh": "能量模型" }

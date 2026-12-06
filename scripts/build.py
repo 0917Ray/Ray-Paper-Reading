@@ -102,11 +102,15 @@ class MathSafeInlineRenderer:
         out = html.escape(text, quote=False)
 
         # 4. Links [label](url)
-        out = re.sub(
-            r"\[([^\]]+)\]\(([^)]+)\)",
-            lambda m: f'<a href="{html.escape(m.group(2), quote=True)}" target="_blank" rel="noopener">{m.group(1)}</a>',
-            out,
-        )
+        def _render_link(m: re.Match[str]) -> str:
+            label_txt = m.group(1)
+            raw_url = m.group(2).strip()
+            esc_url = html.escape(raw_url, quote=True)
+            if raw_url.startswith("#") or raw_url.startswith("/"):
+                return f'<a href="{esc_url}">{label_txt}</a>'
+            return f'<a href="{esc_url}" target="_blank" rel="noopener">{label_txt}</a>'
+
+        out = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _render_link, out)
 
         # 5. Bold **...** and Italic *...*
         out = re.sub(r"\*\*(.+?)\*\*", lambda m: f"<strong>{m.group(1)}</strong>", out)
@@ -122,6 +126,7 @@ class MathSafeInlineRenderer:
 def convert_markdown_body(md_text: str) -> tuple[str, list[dict[str, str]]]:
     inline = MathSafeInlineRenderer()
     math_blocks: list[tuple[str, str]] = []
+    fig_grids: list[tuple[str, str]] = []
 
     def stash_display_math(match: re.Match[str]) -> str:
         idx = len(math_blocks)
@@ -130,7 +135,41 @@ def convert_markdown_body(md_text: str) -> tuple[str, list[dict[str, str]]]:
         math_blocks.append((token, f'<div class="math-block">$${escaped_tex}$$</div>'))
         return f"\n\n{token}\n\n"
 
+    def stash_fig_grid(match: re.Match[str]) -> str:
+        caption_raw = match.group(1).strip()
+        grid_body = match.group(2).strip()
+        cells_html: list[str] = []
+        for gline in grid_body.splitlines():
+            gs = gline.strip()
+            m_img = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)$", gs)
+            if m_img:
+                sub_cap = inline.render(m_img.group(1).strip())
+                alt_attr = html.escape(m_img.group(1).strip(), quote=True)
+                src_attr = html.escape(m_img.group(2).strip(), quote=True)
+                sub_p = f"<p>{sub_cap}</p>" if sub_cap else ""
+                cells_html.append(
+                    f'<div class="article-figure-cell"><img src="{src_attr}" alt="{alt_attr}" loading="lazy">{sub_p}</div>'
+                )
+        if not cells_html:
+            return ""
+        idx = len(fig_grids)
+        token = f"@@FIGGRID_{idx}@@"
+        cap_html = f"<figcaption>{inline.render(caption_raw)}</figcaption>" if caption_raw else ""
+        fig_grids.append(
+            (
+                token,
+                f'<figure class="article-user-figure"><div class="article-figure-grid">{"".join(cells_html)}</div>{cap_html}</figure>',
+            )
+        )
+        return f"\n\n{token}\n\n"
+
     prepared = re.sub(r"\$\$(.*?)\$\$", stash_display_math, md_text, flags=re.DOTALL)
+    prepared = re.sub(
+        r"<!--\s*grid:\s*(.*?)\s*-->(.*?)<!--\s*/grid\s*-->",
+        stash_fig_grid,
+        prepared,
+        flags=re.DOTALL,
+    )
 
     toc: list[dict[str, str]] = []
     blocks_out: list[str] = []
@@ -165,7 +204,7 @@ def convert_markdown_body(md_text: str) -> tuple[str, list[dict[str, str]]]:
             flush_all()
             continue
 
-        if re.match(r"^@@DISPLAYMATH_\d+@@$", stripped):
+        if re.match(r"^@@(?:DISPLAYMATH|FIGGRID)_\d+@@$", stripped):
             flush_all()
             blocks_out.append(stripped)
             continue
@@ -226,6 +265,8 @@ def convert_markdown_body(md_text: str) -> tuple[str, list[dict[str, str]]]:
     flush_all()
 
     final_html = "\n".join(blocks_out)
+    for token, grid_html in fig_grids:
+        final_html = final_html.replace(token, grid_html)
     for token, math_html in math_blocks:
         final_html = final_html.replace(token, math_html)
 
@@ -317,7 +358,7 @@ def parse_paper_file(md_path: Path) -> dict[str, Any]:
     raw = md_path.read_text(encoding="utf-8")
 
     # Strip non-directive HTML comments
-    raw = re.sub(r"<!--(?!\s*===)(?!\s*margin:).*?-->", "", raw, flags=re.DOTALL)
+    raw = re.sub(r"<!--(?!\s*===)(?!\s*margin:)(?!\s*/?grid\b).*?-->", "", raw, flags=re.DOTALL)
 
     fm: dict[str, Any] = {}
     body = raw
@@ -439,7 +480,7 @@ def main() -> None:
     )
 
     papers = [parse_paper_file(p) for p in md_files]
-    papers.sort(key=lambda x: x.get("readDate", ""), reverse=True)
+    papers.sort(key=lambda x: (x.get("readDate", ""), x.get("pubSort", ""), x.get("slug", "")), reverse=True)
 
     # Auto-register any newly introduced topic or merit tags
     known_topics = {t["id"] for t in topics_list}

@@ -40,6 +40,8 @@
   const meritAxisLabelEl = document.getElementById("merit-axis-label");
   const venueAxisLabelEl = document.getElementById("venue-axis-label");
   const yearAxisLabelEl = document.getElementById("year-axis-label");
+  const homeLinkEl = document.getElementById("home-link");
+  const footerHomeLinkEl = document.getElementById("footer-home-link");
   const footerNoteEl = document.getElementById("footer-note");
 
   function t() {
@@ -126,6 +128,8 @@
     meritAxisLabelEl.textContent = dict.meritAxis;
     venueAxisLabelEl.textContent = dict.venueAxis;
     yearAxisLabelEl.textContent = dict.yearAxis;
+    if (homeLinkEl && dict.homeLink) homeLinkEl.textContent = dict.homeLink;
+    if (footerHomeLinkEl && dict.footerHomeLink) footerHomeLinkEl.textContent = dict.footerHomeLink;
     footerNoteEl.textContent = dict.footerNote;
 
     langBtns.forEach((btn) => {
@@ -157,10 +161,13 @@
       state.lang = savedLang;
     }
 
-    const savedTheme = localStorage.getItem("ray-theme-mode");
-    if (savedTheme === "dark") {
-      htmlEl.setAttribute("data-theme", "dark");
-    }
+    const savedTheme = localStorage.getItem("theme") || localStorage.getItem("ray-theme-mode");
+    const initialTheme = savedTheme === "dark" ? "dark" : "light";
+    htmlEl.setAttribute("data-theme", initialTheme);
+    try {
+      localStorage.setItem("theme", initialTheme);
+      localStorage.setItem("ray-theme-mode", initialTheme);
+    } catch (e) {}
 
     langBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -172,8 +179,18 @@
       const isDark = htmlEl.getAttribute("data-theme") === "dark";
       const next = isDark ? "light" : "dark";
       htmlEl.setAttribute("data-theme", next);
-      localStorage.setItem("ray-theme-mode", next);
+      try {
+        localStorage.setItem("theme", next);
+        localStorage.setItem("ray-theme-mode", next);
+      } catch (e) {}
       updateDarkLabel();
+    });
+
+    window.addEventListener("storage", (e) => {
+      if ((e.key === "theme" || e.key === "ray-theme-mode") && (e.newValue === "dark" || e.newValue === "light")) {
+        htmlEl.setAttribute("data-theme", e.newValue);
+        updateDarkLabel();
+      }
     });
 
     sortBtns.forEach((btn) => {

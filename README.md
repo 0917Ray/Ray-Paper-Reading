@@ -9,6 +9,13 @@ Papers from my regular reading, each annotated with research topics and specific
 
 ## Categorized Paper Archive
 
+### `Optimization`
+
+| Title | Venue | Institutions | Topics | Merits | Read |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| [**Sharpness-Aware Minimization for Efficiently Improving Generalization**](https://0917ray.github.io/Ray-Paper-Reading/#/paper/sharpness-aware-minimization-sam) ([.md](papers/Optimization/sharpness-aware-minimization-sam.md)) | ICLR 2021 | Google Research | `Optimization`, `Landscape`, `Theory` | `theory`, `simplicity`, `figure` | 2026-11-05 |
+| [**Entropy-SGD: Biasing Gradient Descent into Wide Valleys**](https://0917ray.github.io/Ray-Paper-Reading/#/paper/entropy-sgd-wide-valleys) ([.md](papers/Optimization/entropy-sgd-wide-valleys.md)) | ICLR 2017 | UCLA · NYU · Politecnico di Torino · Microsoft Research | `Optimization`, `Landscape`, `Theory` | `novelty`, `theory` | 2026-11-05 |
+
 ### `Synthetic-Data`
 
 | Title | Venue | Institutions | Topics | Merits | Read |

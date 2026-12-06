@@ -167,6 +167,8 @@ strong, b {
   font-size: var(--text-sm);
   font-weight: 400;
   color: var(--ink-muted);
+  text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
   transition: color 150ms var(--ease-out);
 }
@@ -746,6 +748,26 @@ html[data-lang="zh"] .article-title {
   margin-top: 0;
 }
 
+.article-prose h3 {
+  margin: 1.65rem 0 0.55rem;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 600;
+  color: var(--ink-strong);
+}
+
+.article-prose a {
+  color: var(--glaze);
+  text-decoration: none;
+  border-bottom: 1px solid var(--glaze-line);
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out);
+}
+
+.article-prose a:hover {
+  color: var(--glaze-deep);
+  border-bottom-color: var(--glaze-deep);
+}
+
 .article-prose p,
 .article-prose ul,
 .article-prose ol {
@@ -801,10 +823,45 @@ html[data-theme="dark"] code {
   display: block;
 }
 
+html[data-theme="dark"] .article-user-figure img {
+  background: #ffffff;
+  padding: 0.35rem;
+  border-radius: 4px;
+}
+
+.article-figure-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.article-figure-cell img {
+  width: 100%;
+  height: 11.5rem;
+  object-fit: contain;
+  object-position: center;
+  background: #ffffff;
+  border: 1px solid var(--border-hairline);
+  padding: 0.35rem;
+}
+
+.article-figure-cell p {
+  margin: 0.4rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  text-align: center;
+}
+
 .article-user-figure figcaption {
   margin-top: 0.55rem;
   font-size: var(--text-sm);
   color: var(--ink-muted);
+}
+
+@media (max-width: 560px) {
+  .article-figure-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .bibtex-box {

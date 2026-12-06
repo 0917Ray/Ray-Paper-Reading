@@ -36,6 +36,8 @@ window.SITE_I18N = {
     "bibtexHeading": "BibTeX",
     "copyBibtex": "Copy",
     "copiedBibtex": "Copied ✓",
+    "homeLink": "← Homepage",
+    "footerHomeLink": "FANG Changrui · Homepage",
     "footerNote": "Ray Paper Reading"
   },
   "zh": {
@@ -73,6 +75,8 @@ window.SITE_I18N = {
     "bibtexHeading": "BibTeX 引用",
     "copyBibtex": "复制",
     "copiedBibtex": "已复制 ✓",
+    "homeLink": "← 个人主页",
+    "footerHomeLink": "方昌瑞 · 个人主页",
     "footerNote": "Ray 论文精读"
   }
 };
@@ -104,6 +108,16 @@ window.TOPIC_TAXONOMY = [
     "id": "LLM",
     "en": "LLM",
     "zh": "LLM"
+  },
+  {
+    "id": "Optimization",
+    "en": "Optimization",
+    "zh": "优化算法"
+  },
+  {
+    "id": "Landscape",
+    "en": "Landscape",
+    "zh": "损失地形"
   },
   {
     "id": "Synthetic Data",
@@ -544,5 +558,184 @@ window.PAPERS_DATA = [
       "sectionsHtml": "<h2 id=\"sec-1\">单样本即时定制提示词的问题设定</h2>\n<p>CLIP 的手工静态提示词在分布外场景下十分脆弱，而有监督提示微调（如 CoOp）不仅依赖目标域标注样本，还容易过拟合基类并损害泛化性。TPT 提出了一个极简设定：<strong>能否在推理期仅为当前这一张测试图像 $x_{\\mathrm{test}}$ 即时微调出最契合的连续文本提示向量 $\\boldsymbol{v}$</strong>，并在预测结束后立即复位？</p>\n<h2 id=\"sec-2\">置信度过滤与边缘分布熵最小化</h2>\n<p>针对单张测试图 $x_{\\mathrm{test}}$，TPT 随机生成 $N = 64$ 个数据增强视图 $\\{\\mathcal{A}_i(x_{\\mathrm{test}})\\}_{i=1}^N$。由于随机裁剪可能截丢主体目标而产生噪声视图，TPT 先通过置信度阈值仅保留预测熵最低的前 $\\rho$ 比例视图（$H(p_i) \\le \\tau$），随后关于提示词嵌入 $\\boldsymbol{v}$ 最小化<strong>高置信视图平均预测分布的边缘熵</strong>：</p>\n<div class=\"math-block\">$$\\mathcal{L}_{\\mathrm{TPT}}(\\boldsymbol{v}) = H\\!\\left( \\frac{1}{\\sum_{i=1}^N \\mathbb{I}[H(p_{\\boldsymbol{v}}(\\mathcal{A}_i(x))) \\le \\tau]} \\sum_{i=1}^{N} \\mathbb{I}\\big[H(p_{\\boldsymbol{v}}(\\mathcal{A}_i(x))) \\le \\tau\\big] \\, p_{\\boldsymbol{v}}\\big(\\mathcal{A}_i(x)\\big) \\right)$$</div>\n<p>这一目标函数的精妙之处在于：最小化平均分布的熵，等价于同时要求单视图预测高置信且多视图之间预测类别高度一致。</p>\n<h2 id=\"sec-3\">跨分布偏移与细粒度泛化表现</h2>\n<p>仅需在文本端执行一步梯度更新（文本分支对同一提示词只需前向一次即可与 64 个视觉特征做点积，计算开销可控），就能在 ImageNet-A 等高难对抗自然偏移集上带来显著增益。</p>\n<h2 id=\"sec-4\">写作亮点复盘：极简范式与评测标准</h2>\n<ul><li><strong>开山基线式审美：</strong> 好工作往往不需要堆砌五六个损失项，把“置信度过滤 + 边缘熵”两个核心动作做到极致，并确立清晰的评测基准，论文生命力极强。</li></ul>"
     },
     "bibtex": "@inproceedings{shu2022tpt,\n  title={Test-Time Prompt Tuning for Zero-Shot Generalization in Vision-Language Models},\n  author={Shu, Manli and Nie, Weili and Huang, De-An and Yu, Zhiding and Goldstein, Tom and Anandkumar, Anima and Xiao, Chaowei},\n  booktitle={Advances in Neural Information Processing Systems (NeurIPS)},\n  volume={35},\n  pages={14274--14289},\n  year={2022}\n}"
+  },
+  {
+    "slug": "sharpness-aware-minimization-sam",
+    "venue": "ICLR 2021",
+    "venueTag": "ICLR",
+    "year": "2021",
+    "pubSort": "2020-10",
+    "readDate": "2026-11-05",
+    "authors": "Pierre Foret, Ariel Kleiner, Hossein Mobahi, Behnam Neyshabur",
+    "paperUrl": "https://arxiv.org/abs/2010.01412",
+    "figure": "./figures/optimization/SAM.png",
+    "topics": [
+      "Optimization",
+      "Landscape",
+      "Theory"
+    ],
+    "merits": [
+      "theory",
+      "simplicity",
+      "figure"
+    ],
+    "en": {
+      "pubDate": "Oct 2020",
+      "title": "Sharpness-Aware Minimization for Efficiently Improving Generalization",
+      "institution": "Google Research",
+      "summaryHtml": "Motivated by a PAC-Bayes generalization bound, SAM formulates training as a min-max objective that simultaneously minimizes empirical loss and <strong>worst-case neighborhood sharpness</strong>, solved efficiently via a dual-norm first-order perturbation and a Hessian-free gradient step.",
+      "takeawayHtml": "<strong>Takeaway:</strong> Evaluating the update gradient at the normalized ascent point $\\theta_t + \\rho g_t / \\lVert g_t \\rVert_2$ turns an intractable min-max landscape objective into a clean two-gradient wrapper compatible with any base optimizer.",
+      "toc": [
+        {
+          "id": "sec-1",
+          "label": "Introduction"
+        },
+        {
+          "id": "sec-2",
+          "label": "Sharpness-Aware Minimization Objective"
+        },
+        {
+          "id": "sec-3",
+          "label": "SAM Algorithm Derivation"
+        },
+        {
+          "id": "sec-4",
+          "label": "GD vs. SAM & Full Generalization Bound"
+        }
+      ],
+      "marginNotes": [
+        {
+          "title": "Merit · Theory",
+          "body": "Bridges a PAC-Bayes generalization bound directly to an actionable neighborhood worst-case objective, explicitly separating empirical value, sharpness, and parameter norm."
+        },
+        {
+          "title": "Merit · Simplicity & Figure",
+          "body": "Drops second-order Jacobian/Hessian terms cleanly after a single Hölder dual-norm ascent step, illustrated by an unmistakable geometric update diagram."
+        }
+      ],
+      "sectionsHtml": "<h2 id=\"sec-1\">Introduction</h2>\n<p>Given a training set $\\mathcal{S} = \\{(x_i, y_i)\\}_{i=1}^n$, model parameters $\\theta$, and per-example loss $\\ell(x, y; \\theta)$, empirical training loss is defined as</p>\n<div class=\"math-block\">$$L_{\\mathcal{S}}(\\theta) = \\frac{1}{n}\\sum_{i=1}^{n}\\ell(x_i, y_i; \\theta).$$</div>\n<p>Assuming $\\mathcal{S}$ is drawn i.i.d. from an underlying distribution $\\mathcal{D}$, the population (generalization) loss is</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta) = \\mathbb{E}_{(x,y)\\sim\\mathcal{D}}[\\ell(x, y; \\theta)],$$</div>\n<p>with generalization gap $L_{\\mathcal{D}}(\\theta) - L_{\\mathcal{S}}(\\theta)$. Standard gradient descent updates parameters using only the pointwise gradient at $\\theta$:</p>\n<div class=\"math-block\">$$\\theta \\leftarrow \\theta - \\eta \\nabla_{\\theta} L_{\\mathcal{S}}(\\theta).$$</div>\n<p>Yet in over-parameterized networks, minimizing $L_{\\mathcal{S}}(\\theta)$ alone says little about the surrounding loss geometry. Panels (a) and (c) below depict wide, flat basins, whereas (b) and (d) show sharp, rugged valleys. Sharpness-Aware Minimization (SAM) explicitly incorporates local neighborhood loss variation into the training objective to seek parameters lying in uniformly low-loss neighborhoods.</p>\n<figure class=\"article-user-figure\"><div class=\"article-figure-grid\"><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_1d.png\" alt=\"(a) Flat loss landscape (1D)\" loading=\"lazy\"><p>(a) Flat loss landscape (1D)</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_1d.png\" alt=\"(b) Sharp loss landscape (1D)\" loading=\"lazy\"><p>(b) Sharp loss landscape (1D)</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_2d.png\" alt=\"(c) Flat loss landscape (2D)\" loading=\"lazy\"><p>(c) Flat loss landscape (2D)</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_2d.png\" alt=\"(d) Sharp loss landscape (2D)\" loading=\"lazy\"><p>(d) Sharp loss landscape (2D)</p></div></div><figcaption>Figure 1: Flat vs. sharp loss landscapes in 1D and 2D parameter spaces.</figcaption></figure>\n<h2 id=\"sec-2\">Sharpness-Aware Minimization Objective</h2>\n<div class=\"glaze-callout\"><p><strong>Intuition:</strong> If small parameter perturbations keep training loss low, the solution is robust in parameter space. While parameter-perturbation robustness does not automatically guarantee robustness to arbitrary distributional shifts, it motivates seeking flat low-loss regions.</p></div>\n<p>SAM is motivated by a PAC-Bayes generalization bound: under the paper's assumptions and high-probability guarantees over the draw of $\\mathcal{S}$,</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta) \\leqslant \\max_{\\lVert\\epsilon\\rVert_2 \\leqslant \\rho} L_{\\mathcal{S}}(\\theta + \\epsilon) + h\\!\\left(\\frac{\\lVert\\theta\\rVert_2^2}{\\rho^2}\\right),$$</div>\n<p>where $\\rho &gt; 0$ is the neighborhood radius and $h$ is a strictly increasing complexity penalty in $\\lVert\\theta\\rVert_2^2 / \\rho^2$. Rewriting the worst-case neighborhood loss isolates <strong>sharpness</strong> as the maximum local loss increase within radius $\\rho$:</p>\n<div class=\"math-block\">$$\\max_{\\lVert\\epsilon\\rVert_2 \\leqslant \\rho} L_{\\mathcal{S}}(\\theta + \\epsilon) = L_{\\mathcal{S}}(\\theta) + \\underbrace{\\max_{\\lVert\\epsilon\\rVert_2 \\leqslant \\rho}\\left[L_{\\mathcal{S}}(\\theta + \\epsilon) - L_{\\mathcal{S}}(\\theta)\\right]}_{\\text{sharpness}}.$$</div>\n<h2 id=\"sec-3\">SAM Algorithm Derivation</h2>\n<h3>Min-Max Surrogate Objective</h3>\n<p>Replacing $h(\\cdot)$ with standard $L_2$ weight decay yields the practical SAM problem under a general $\\ell_p$ ball ($p \\geqslant 1$):</p>\n<div class=\"math-block\">$$\\min_{\\theta}\\; L_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta) + \\lambda\\lVert\\theta\\rVert_2^2, \\qquad L_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta) = \\max_{\\lVert\\epsilon\\rVert_p \\leqslant \\rho} L_{\\mathcal{S}}(\\theta + \\epsilon).$$</div>\n<div class=\"glaze-callout\"><p><strong>Relation to curvature:</strong> Near a stationary point ($\\nabla_\\theta L_{\\mathcal{S}}(\\theta) \\approx 0$) for smooth losses and small $\\rho$, a second-order Taylor expansion links neighborhood sharpness to the dominant eigenvalue of the Hessian. At finite $\\rho$, higher-order terms also contribute, so low sharpness and low local curvature are not unconditionally identical.</p></div>\n<h3>First-Order Inner Maximization</h3>\n<p>For small $\\rho$, SAM linearizes $L_{\\mathcal{S}}(\\theta + \\epsilon) \\approx L_{\\mathcal{S}}(\\theta) + \\epsilon^T g$ where $g = \\nabla_{\\theta} L_{\\mathcal{S}}(\\theta)$:</p>\n<div class=\"math-block\">$$\\hat\\epsilon(\\theta) \\in \\operatorname*{arg\\,max}_{\\lVert\\epsilon\\rVert_p \\leqslant \\rho} g^T \\epsilon.$$</div>\n<p>Let $1/p + 1/q = 1$ define the dual norm $\\lVert\\cdot\\rVert_q$. By <a href=\"https://en.wikipedia.org/wiki/H%C3%B6lder%27s_inequality\" target=\"_blank\" rel=\"noopener\">Hölder's inequality</a>, $g^T \\epsilon \\leqslant \\lVert g \\rVert_q \\lVert \\epsilon \\rVert_p \\leqslant \\rho \\lVert g \\rVert_q$. Equality holds for $1 &lt; p &lt; \\infty$ ($g \\neq 0$) when</p>\n<div class=\"math-block\">$$\\hat\\epsilon_i = \\rho \\frac{\\operatorname{sign}(g_i)|g_i|^{q-1}}{\\lVert g \\rVert_q^{q-1}}.$$</div>\n<ul><li><strong>$p = 2, q = 2$ (standard choice):</strong> $\\hat\\epsilon(\\theta) = \\rho g / \\lVert g \\rVert_2$, stepping a fixed Euclidean distance $\\rho$ along the current gradient.</li><li><strong>$p = \\infty, q = 1$:</strong> $\\hat\\epsilon_i = \\rho \\operatorname{sign}(g_i)$, analogous to an FGSM-style coordinate step in parameter space.</li></ul>\n<h3>Hessian-Free Outer Gradient</h3>\n<p>Differentiating $L_{\\mathcal{S}}(\\theta + \\hat\\epsilon(\\theta))$ via the chain rule introduces the Jacobian $J_{\\hat\\epsilon}(\\theta)$ (which involves Hessian-vector products):</p>\n<div class=\"math-block\">$$\\nabla_{\\theta} L_{\\mathcal{S}}(\\theta + \\hat\\epsilon(\\theta)) = \\tilde g + J_{\\hat\\epsilon}(\\theta)^T \\tilde g, \\qquad \\tilde g = \\left.\\nabla_u L_{\\mathcal{S}}(u)\\right|_{u = \\theta + \\hat\\epsilon(\\theta)}.$$</div>\n<p>SAM drops the second-order term $J_{\\hat\\epsilon}(\\theta)^T \\tilde g$, treating $\\hat\\epsilon(\\theta)$ as constant during the backward pass:</p>\n<div class=\"math-block\">$$\\nabla_{\\theta} L_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta) \\approx \\left.\\nabla_u L_{\\mathcal{S}}(u)\\right|_{u = \\theta + \\hat\\epsilon(\\theta)}, \\qquad \\theta_{t+1} = \\theta_t - \\eta\\left(\\tilde g_t + 2\\lambda\\theta_t\\right).$$</div>\n<h2 id=\"sec-4\">GD vs. SAM &amp; Full Generalization Bound</h2>\n<p>For $p = 2$ without weight decay, each iteration requires <strong>two forward-backward passes</strong>:</p>\n<ol><li><strong>GD:</strong> Compute $g_t = \\nabla_\\theta L_{\\mathcal{S}}(\\theta_t)$ at $\\theta_t$ and update $\\theta_{t+1} = \\theta_t - \\eta g_t$.</li><li><strong>SAM:</strong> Compute $g_t$ at $\\theta_t$, climb to the perturbed point $\\tilde\\theta_t = \\theta_t + \\rho g_t / \\lVert g_t \\rVert_2$, evaluate $\\tilde g_t = \\nabla_\\theta L_{\\mathcal{S}}(\\tilde\\theta_t)$, and apply $\\tilde g_t$ <strong>starting from the original anchor $\\theta_t$</strong>: $\\theta_{t+1}^{\\mathrm{SAM}} = \\theta_t - \\eta \\tilde g_t$.</li></ol>\n<figure class=\"article-user-figure\"><img src=\"./figures/optimization/SAM.png\" alt=\"Figure 2: Geometric comparison of GD vs. SAM — SAM evaluates the descent direction at the normalized ascent point and applies it back at the base parameter.\" loading=\"lazy\"><figcaption>Figure 2: Geometric comparison of GD vs. SAM — SAM evaluates the descent direction at the normalized ascent point and applies it back at the base parameter.</figcaption></figure>\n<h3>Full PAC-Bayes Bound</h3>\n<p>With $n = |\\mathcal{S}| &gt; 1$, parameter count $k$, confidence $\\delta$, and under the condition $L_{\\mathcal{D}}(\\theta) \\leqslant \\mathbb{E}_{\\epsilon \\sim \\mathcal{N}(0, \\sigma^2 I)}[L_{\\mathcal{D}}(\\theta + \\epsilon)]$, Appendix A proves:</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta) \\leqslant \\max_{\\lVert\\epsilon\\rVert_2 \\leqslant \\rho} L_{\\mathcal{S}}(\\theta + \\epsilon) + \\sqrt{\\frac{k\\log\\!\\left(1 + \\frac{\\lVert\\theta\\rVert_2^2}{\\rho^2}\\left(1 + \\sqrt{\\frac{\\log n}{k}}\\right)^2\\right) + 4\\log\\frac{n}{\\delta} + \\widetilde{O}(1)}{n - 1}}.$$</div>\n<p>Related reading: <a href=\"#/paper/entropy-sgd-wide-valleys\">Entropy-SGD: Biasing Gradient Descent into Wide Valleys</a>.</p>"
+    },
+    "zh": {
+      "pubDate": "2020.10",
+      "title": "Sharpness-Aware Minimization (SAM)：同时优化损失与尖锐度",
+      "institution": "Google Research",
+      "summaryHtml": "从 PAC-Bayes 泛化上界出发，将参数邻域内的最坏训练损失纳入极小极大优化目标，通过 <strong>Hölder 对偶范数一阶近似扰动</strong> 与 <strong>忽略二阶项的外层梯度近似</strong>，用两次前反向传播同时压低训练损失与局部尖锐度。",
+      "takeawayHtml": "<strong>Takeaway：</strong> 先沿归一化梯度爬升固定半径 $\\rho$ 到探测点 $\\tilde\\theta_t = \\theta_t + \\rho g_t / \\lVert g_t \\rVert_2$，再提取该点梯度回到原参数 $\\theta_t$ 更新，以极简的两步机制实现了对平坦低损失盆地的显式偏好。",
+      "toc": [
+        {
+          "id": "sec-1",
+          "label": "Introduction"
+        },
+        {
+          "id": "sec-2",
+          "label": "Sharpness-Aware Minimization"
+        },
+        {
+          "id": "sec-3",
+          "label": "SAM Algorithm"
+        },
+        {
+          "id": "sec-4",
+          "label": "Additional Notes"
+        }
+      ],
+      "marginNotes": [
+        {
+          "title": "优点标注 · Theory",
+          "body": "从 PAC-Bayes 上界自然拆解出经验损失、邻域尖锐度（Sharpness）与参数范数复杂度三项，理论动机与算法目标衔接严密。"
+        },
+        {
+          "title": "优点标注 · Simplicity & Figure",
+          "body": "用一阶泰勒展开 + 舍弃雅可比二阶项将复杂的极小极大问题化简为两次常规梯度计算，配套几何更新示意图直观传神。"
+        }
+      ],
+      "sectionsHtml": "<h2 id=\"sec-1\">Introduction</h2>\n<p>给定训练集 $\\mathcal{S}=\\lbrace(x_i,y_i)\\rbrace_{i=1}^n$、参数 $\\theta$ 和单样本损失 $\\ell(x,y;\\theta)$，训练损失通常定义为</p>\n<div class=\"math-block\">$$L_{\\mathcal{S}}(\\theta)\n=\\frac{1}{n}\\sum_{i=1}^{n}\\ell(x_i,y_i;\\theta).$$</div>\n<p>假设训练集由数据分布 $\\mathcal{D}$ 独立同分布采样得到，模型在该分布上的总体损失（population loss）为</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta)\n=\\mathbb{E}_{(x,y)\\sim\\mathcal{D}}[\\ell(x,y;\\theta)].$$</div>\n<p>实际的数据分布往往无法直接获得，因此我们用训练损失估计总体损失。这里将 $L_{\\mathcal{D}}$ 称为总体损失或泛化损失；泛化间隙（generalization gap）则是 $L_{\\mathcal{D}}-L_{\\mathcal{S}}$。常规梯度方法直接利用当前点的梯度减小训练损失，例如学习率为 $\\eta$ 的梯度下降更新为</p>\n<div class=\"math-block\">$$\\theta\\leftarrow\\theta-\\eta\\nabla_{\\theta}L_{\\mathcal{S}}(\\theta).$$</div>\n<p>我们常把优化比作在山谷中寻找最低点，但最低点周围的地形也值得关注。下图 1 的 (a)、(c) 是较平坦的低损失区域，(b)、(d) 则较尖锐。局部地形会影响优化与参数扰动下的损失变化；不过，能否逃离局部极小值还与势垒高度、学习率和噪声等因素有关，不能只由尖锐程度判断。</p>\n<figure class=\"article-user-figure\"><div class=\"article-figure-grid\"><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_1d.png\" alt=\"(a) Flat loss landscape (1d)\" loading=\"lazy\"><p>(a) Flat loss landscape (1d)</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_1d.png\" alt=\"(b) Rugged landscape (1d)\" loading=\"lazy\"><p>(b) Rugged landscape (1d)</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_2d.png\" alt=\"(c) Flat loss landscape (2d)\" loading=\"lazy\"><p>(c) Flat loss landscape (2d)</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_2d.png\" alt=\"(d) Rugged landscape (2d)\" loading=\"lazy\"><p>(d) Rugged landscape (2d)</p></div></div><figcaption>图 1：一元和二元函数中的平坦与尖锐损失地形。</figcaption></figure>\n<p>基础梯度下降没有显式地约束最终解周围的地形。Sharpness-Aware Minimization（SAM）将参数邻域内的损失变化纳入优化目标，试图寻找训练损失低、同时周围损失也较低的解。</p>\n<h2 id=\"sec-2\">Sharpness-Aware Minimization</h2>\n<p>SAM 之前已有不少理论和实验工作探究损失地形的平坦性与泛化的联系。SAM 的目标是同时减小训练损失与局部尖锐度。</p>\n<div class=\"glaze-callout\"><p><strong>直觉：</strong> 如果参数受到小扰动后损失仍然很低，模型就对这类参数扰动较稳健。这为平坦区域可能有利于泛化提供了动机，但参数扰动稳健性并不直接保证模型对任意数据分布变化都稳健。</p></div>\n<p>SAM 的动机之一来自 PAC-Bayes 泛化分析。在原文的假设和概率保证下，其上界可概括为</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta)\n\\leqslant\n\\max_{\\lVert\\epsilon\\rVert_2\\leqslant\\rho}\nL_{\\mathcal{S}}(\\theta+\\epsilon)\n+h\\!\\left(\\frac{\\lVert\\theta\\rVert_2^2}{\\rho^2}\\right).$$</div>\n<p>其中 $\\rho&gt;0$ 为邻域半径，$h$ 表示随参数范数项增大的复杂度代价；样本量、参数维度和置信度等量在这里被省略。邻域内的最大训练损失可以拆成当前损失与尖锐度：</p>\n<div class=\"math-block\">$$\\max_{\\lVert\\epsilon\\rVert_2\\leqslant\\rho}L_{\\mathcal{S}}(\\theta+\\epsilon)\n=L_{\\mathcal{S}}(\\theta)\n+\\underbrace{\\max_{\\lVert\\epsilon\\rVert_2\\leqslant\\rho}\n\\left[L_{\\mathcal{S}}(\\theta+\\epsilon)-L_{\\mathcal{S}}(\\theta)\\right]}_{\\text{sharpness}}.$$</div>\n<p>因此，SAM 在这里将 sharpness 定义为半径 $\\rho$ 邻域内损失相对当前点的最大增量。上界同时涉及当前训练损失、邻域尖锐度，以及与参数范数相关的复杂度代价。</p>\n<h2 id=\"sec-3\">SAM Algorithm</h2>\n<h3>优化目标</h3>\n<p>实际训练中，SAM 用常见的 $L_2$ 正则项来代替复杂的范数代价，得到</p>\n<div class=\"math-block\">$$\\min_{\\theta}\\;L_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta)+\\lambda\\lVert\\theta\\rVert_2^2,\n\\qquad\nL_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta)\n=\\max_{\\lVert\\epsilon\\rVert_p\\leqslant\\rho}L_{\\mathcal{S}}(\\theta+\\epsilon).$$</div>\n<p>这是受到上界启发的目标选择，并不意味着正则项与原上界中的 $h$ 完全相等。算法形式可以使用一般的 $p$ 范数；前面的理论上界及下面的尖锐度分解使用 $p=2$：</p>\n<div class=\"math-block\">$$\\min_{\\theta}\\left[\nL_{\\mathcal{S}}(\\theta)+\\lambda\\lVert\\theta\\rVert_2^2\n+\\max_{\\lVert\\epsilon\\rVert_2\\leqslant\\rho}\n\\left[L_{\\mathcal{S}}(\\theta+\\epsilon)-L_{\\mathcal{S}}(\\theta)\\right]\n\\right].$$</div>\n<div class=\"glaze-callout\"><p><strong>与曲率的关系：</strong> 在梯度接近零、损失足够光滑且半径较小时，二阶近似将尖锐度与 Hessian 最大特征值联系起来。有限半径下的邻域最坏损失还受高阶项影响，因此低尖锐度与低曲率并非无条件等价。</p></div>\n<h3>近似求解内层最大化</h3>\n<p>SAM 是一个外层最小化、内层最大化的问题。当 $\\rho$ 足够小、局部一阶近似合理时，</p>\n<div class=\"math-block\">$$L_{\\mathcal{S}}(\\theta+\\epsilon)\n\\approx L_{\\mathcal{S}}(\\theta)+\\epsilon^T\\nabla_{\\theta}L_{\\mathcal{S}}(\\theta).$$</div>\n<p>记当前梯度为 $g=\\nabla_{\\theta}L_{\\mathcal{S}}(\\theta)$，近似扰动满足</p>\n<div class=\"math-block\">$$\\begin{aligned}\n\\epsilon^*(\\theta)\n&amp;\\in\\operatorname*{arg\\,max}_{\\lVert\\epsilon\\rVert_p\\leqslant\\rho}\nL_{\\mathcal{S}}(\\theta+\\epsilon),\\\\\n\\hat\\epsilon(\\theta)\n&amp;\\in\\operatorname*{arg\\,max}_{\\lVert\\epsilon\\rVert_p\\leqslant\\rho}g^T\\epsilon.\n\\end{aligned}$$</div>\n<p>对偶范数指数满足 $1/p+1/q=1$。根据 <a href=\"https://en.wikipedia.org/wiki/H%C3%B6lder%27s_inequality\" target=\"_blank\" rel=\"noopener\">Hölder 不等式</a>，</p>\n<div class=\"math-block\">$$g^T\\epsilon\n\\leqslant\\sum_i|g_i\\epsilon_i|\n\\leqslant\\lVert g\\rVert_q\\lVert\\epsilon\\rVert_p\n\\leqslant\\rho\\lVert g\\rVert_q.$$</div>\n<p>当扰动与梯度按对偶范数的方式对齐且使用完整半径时可达到上界。对于 $1&lt;p&lt;\\infty$ 且 $g\\neq0$，一个最优解为</p>\n<div class=\"math-block\">$$\\hat\\epsilon_i\n=\\rho\\frac{\\operatorname{sign}(g_i)|g_i|^{q-1}}\n{\\left(\\sum_j|g_j|^q\\right)^{1/p}}\n=\\rho\\frac{\\operatorname{sign}(g_i)|g_i|^{q-1}}\n{\\lVert g\\rVert_q^{q-1}}.$$</div>\n<ul><li><strong>$p=2$、$q=2$</strong>：$\\hat\\epsilon=\\rho g/\\lVert g\\rVert_2$，沿梯度方向移动固定的 $L_2$ 距离 $\\rho$。</li><li><strong>$p=\\infty$、$q=1$</strong>：可取 $\\hat\\epsilon_i=\\rho\\operatorname{sign}(g_i)$，每个非零梯度坐标都走到对应边界。</li></ul>\n<p>当 $g=0$ 时，线性化问题不能提供优先方向，可以取 $\\hat\\epsilon=0$；实现中也通常给归一化分母加上很小的常数以避免除零。</p>\n<h3>近似计算外层梯度</h3>\n<p>得到扰动后，邻域最坏损失近似为 $L_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta) \\approx L_{\\mathcal{S}}(\\theta+\\hat\\epsilon(\\theta))$。令 $J_{\\hat\\epsilon}(\\theta)$ 为扰动映射的雅可比矩阵，链式法则给出</p>\n<div class=\"math-block\">$$\\nabla_{\\theta}L_{\\mathcal{S}}(\\theta+\\hat\\epsilon(\\theta))\n=\\left(I+J_{\\hat\\epsilon}(\\theta)\\right)^T\n\\left.\\nabla_u L_{\\mathcal{S}}(u)\\right|_{u=\\theta+\\hat\\epsilon(\\theta)}\n=\\tilde g+J_{\\hat\\epsilon}(\\theta)^T\\tilde g.$$</div>\n<p>其中 $\\tilde g$ 是在扰动点计算的损失梯度。由于 $\\hat\\epsilon$ 本身包含当前梯度，对其求导会涉及 Hessian，增加计算开销。SAM 忽略这一二阶部分，将扰动视为常量：</p>\n<div class=\"math-block\">$$\\nabla_{\\theta}L_{\\mathcal{S}}^{\\mathrm{SAM}}(\\theta)\n\\approx\n\\left.\\nabla_u L_{\\mathcal{S}}(u)\\right|_{u=\\theta+\\hat\\epsilon(\\theta)},\n\\qquad\n\\theta_{t+1}=\\theta_t-\\eta\\left(\\tilde g_t+2\\lambda\\theta_t\\right).$$</div>\n<p>因此，一个最基本的 SAM 步骤需要两次梯度计算：先在当前参数计算梯度以构造扰动，再在扰动参数计算用于更新的梯度。实践中也可以把 SAM 与 SGD、动量、AdamW 等基础优化器组合。</p>\n<h2 id=\"sec-4\">Additional Notes</h2>\n<h3>GD 与 SAM 的更新比较</h3>\n<p>以 $p=2$ 为例，忽略正则项时，普通 GD 和 SAM 的区别在于提取更新方向的位置：</p>\n<ol><li><strong>GD</strong>：在当前点 $\\theta_t$ 计算 $g_t$，直接更新为 $\\theta_{t+1}=\\theta_t-\\eta g_t$。</li><li><strong>SAM</strong>：先计算 $g_t$，再构造 $\\tilde\\theta_t=\\theta_t+\\rho g_t/\\lVert g_t\\rVert_2$；随后在 $\\tilde\\theta_t$ 计算 $\\tilde g_t$，最后从原始点 $\\theta_t$ 出发，更新为 $\\theta_{t+1}^{\\mathrm{SAM}}=\\theta_t-\\eta\\tilde g_t$。</li></ol>\n<figure class=\"article-user-figure\"><img src=\"./figures/optimization/SAM.png\" alt=\"图 2：Sharpness-aware minimization 的参数更新示意图（在归一化梯度扰动点提取更新方向，回到原点更新）。\" loading=\"lazy\"><figcaption>图 2：Sharpness-aware minimization 的参数更新示意图（在归一化梯度扰动点提取更新方向，回到原点更新）。</figcaption></figure>\n<h3>泛化上界的完整形式</h3>\n<p>原文附录 A 给出的上界完整形式为</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta)\n\\leqslant\\max_{\\lVert\\epsilon\\rVert_2\\leqslant\\rho}L_{\\mathcal{S}}(\\theta+\\epsilon)\n+\\sqrt{\\frac{\nk\\log\\!\\left(1+\\frac{\\lVert\\theta\\rVert_2^2}{\\rho^2}\n\\left(1+\\sqrt{\\frac{\\log n}{k}}\\right)^2\\right)\n+4\\log\\frac{n}{\\delta}+\\widetilde{O}(1)\n}{n-1}}.$$</div>\n<p>其中 $n=\\lvert\\mathcal{S}\\rvert&gt;1$，$k$ 是参数维度，$\\delta$ 是置信度参数。这个结论带有训练集采样的概率保证，并依赖总体损失在相应高斯扰动下平均不下降的条件：</p>\n<div class=\"math-block\">$$L_{\\mathcal{D}}(\\theta)\n\\leqslant\\mathbb{E}_{\\epsilon\\sim\\mathcal{N}(0,\\sigma^2I)}\n\\left[L_{\\mathcal{D}}(\\theta+\\epsilon)\\right].$$</div>\n<p>高斯噪声尺度 $\\sigma$ 与邻域半径 $\\rho$ 的对应关系应按原文证明选择，不能把高斯方差和确定性邻域半径直接视为同一个量。相关精读：<a href=\"#/paper/entropy-sgd-wide-valleys\">Entropy-SGD：让梯度下降偏向宽阔的损失谷</a>。</p>"
+    },
+    "bibtex": "@inproceedings{foret2021sharpnessaware,\n  title={Sharpness-Aware Minimization for Efficiently Improving Generalization},\n  author={Foret, Pierre and Kleiner, Ariel and Mobahi, Hossein and Neyshabur, Behnam},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2021},\n  url={https://openreview.net/forum?id=6Tm1mposlrM}\n}"
+  },
+  {
+    "slug": "entropy-sgd-wide-valleys",
+    "venue": "ICLR 2017",
+    "venueTag": "ICLR",
+    "year": "2017",
+    "pubSort": "2016-11",
+    "readDate": "2026-11-05",
+    "authors": "Pratik Chaudhari, Anna Choromanska, Stefano Soatto, Yann LeCun, Carlo Baldassi, Christian Borgs, Jennifer Chayes, Levent Sagun, Riccardo Zecchina",
+    "paperUrl": "https://arxiv.org/abs/1611.01838",
+    "figure": "",
+    "topics": [
+      "Optimization",
+      "Landscape",
+      "Theory"
+    ],
+    "merits": [
+      "novelty",
+      "theory"
+    ],
+    "en": {
+      "pubDate": "Nov 2016",
+      "title": "Entropy-SGD: Biasing Gradient Descent into Wide Valleys",
+      "institution": "UCLA · NYU · Politecnico di Torino · Microsoft Research",
+      "summaryHtml": "Draws on statistical physics to replace the pointwise empirical loss with <strong>local entropy</strong>, an integral objective that rewards wide, dense clusters of low-loss parameters without computing expensive Hessian spectra, optimized via inner-loop SGLD sampling.",
+      "takeawayHtml": "<strong>Takeaway:</strong> Instead of penalizing curvature via second derivatives, smoothing the Gibbs distribution with a Gaussian kernel turns \"wide valley preference\" into a tractable two-loop stochastic optimization algorithm.",
+      "toc": [
+        {
+          "id": "sec-1",
+          "label": "Wide Valleys and Hessian Geometry"
+        },
+        {
+          "id": "sec-2",
+          "label": "Local Entropy Objective"
+        },
+        {
+          "id": "sec-3",
+          "label": "Two-Loop SGLD Optimization & Comparison with SAM"
+        }
+      ],
+      "marginNotes": [
+        {
+          "title": "Merit · Novelty",
+          "body": "Connects wide valleys in deep network loss landscapes with local free-energy / local-entropy landscapes from statistical mechanics and constraint satisfaction."
+        },
+        {
+          "title": "Merit · Theory",
+          "body": "Avoids explicit Hessian eigenvalue computation by turning neighborhood volume into a Gibbs-Gaussian convolution whose gradient reduces to local thermal averaging."
+        }
+      ],
+      "sectionsHtml": "<h2 id=\"sec-1\">Wide Valleys and Hessian Geometry</h2>\n<p>When training neural networks, optimization analysis typically tracks step direction, learning rate, and empirical loss decay, while paying less explicit attention to <strong>what kind of geometric basin the final iterate $\\theta_T$ lands in</strong>—a wide, flat valley or a narrow, sharp ravine.</p>\n<figure class=\"article-user-figure\"><div class=\"article-figure-grid\"><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_1d.png\" alt=\"(a) Flat 1D loss landscape\" loading=\"lazy\"><p>(a) Flat 1D loss landscape</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_1d.png\" alt=\"(b) Sharp 1D loss landscape\" loading=\"lazy\"><p>(b) Sharp 1D loss landscape</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_2d.png\" alt=\"(c) Flat 2D loss landscape\" loading=\"lazy\"><p>(c) Flat 2D loss landscape</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_2d.png\" alt=\"(d) Sharp 2D loss landscape\" loading=\"lazy\"><p>(d) Sharp 2D loss landscape</p></div></div><figcaption>Figure 1: Flat regions vs. sharp regions in 1D and 2D loss landscapes.</figcaption></figure>\n<p>Empirical studies of Hessian spectra in trained deep networks reveal striking degeneracy. Examining a CNN trained with Adam on MNIST, Chaudhari et al. observed:</p>\n<ol><li>Roughly <strong>94% of Hessian eigenvalues</strong> have magnitude smaller than $10^{-4}$, indicating near-zero curvature along the vast majority of directions.</li><li>Positive eigenvalues form a heavy right tail (up to $\\approx 40$), whereas negative eigenvalues remain small in magnitude (down to $\\approx -0.46$).</li></ol>\n<p>Well-generalizing solutions thus inhabit wide, flat valleys rather than isolated sharp spikes. Directly optimizing Hessian eigenvalues is prohibitively expensive in high dimensions, motivating an alternative objective from statistical physics: <strong>local entropy</strong>.</p>\n<h2 id=\"sec-2\">Local Entropy Objective</h2>\n<p>Given training set $\\mathcal{S} = \\{(x_i, y_i)\\}_{i=1}^n$ and empirical loss</p>\n<div class=\"math-block\">$$L_{\\mathcal{S}}(\\theta) = \\frac{1}{n}\\sum_{i=1}^{n}\\ell(x_i, y_i; \\theta),$$</div>\n<p>Entropy-SGD defines the local entropy around parameter $\\theta$ with scope parameter $\\gamma &gt; 0$:</p>\n<div class=\"math-block\">$$F_{\\mathcal{S}}(\\theta, \\gamma) = \\log \\int_{\\theta'} \\exp\\!\\left(-L_{\\mathcal{S}}(\\theta') - \\frac{\\gamma}{2}\\lVert\\theta - \\theta'\\rVert_2^2\\right)\\, d\\theta'.$$</div>\n<p>The integrand assigns high weight when candidate parameters $\\theta'$ simultaneously achieve <strong>low training loss</strong> and remain <strong>close to $\\theta$</strong> (controlled by $\\gamma$: smaller $\\gamma$ explores wider neighborhoods, larger $\\gamma$ concentrates tightly around $\\theta$). An isolated sharp needle contributes negligibly to the integral, whereas a broad low-loss basin accumulates large local entropy. Entropy-SGD therefore solves:</p>\n<div class=\"math-block\">$$\\min_{\\theta}\\; -F_{\\mathcal{S}}(\\theta, \\gamma) = -\\log \\int_{\\theta'} \\exp\\!\\left(-L_{\\mathcal{S}}(\\theta') - \\frac{\\gamma}{2}\\lVert\\theta - \\theta'\\rVert_2^2\\right)\\, d\\theta'.$$</div>\n<h2 id=\"sec-3\">Two-Loop SGLD Optimization &amp; Comparison with SAM</h2>\n<p>Because $-F_{\\mathcal{S}}(\\theta, \\gamma)$ integrates over the entire parameter space, Entropy-SGD employs a nested two-loop procedure:</p>\n<ul><li><strong>Inner loop (SGLD):</strong> Runs Stochastic Gradient Langevin Dynamics around the current anchor $\\theta$ to estimate the local thermal mean $\\mu = \\mathbb{E}_{\\theta'}[\\theta']$, yielding the gradient $-\\nabla_\\theta F_{\\mathcal{S}}(\\theta, \\gamma) = \\gamma(\\theta - \\mu)$.</li><li><strong>Outer loop:</strong> Updates $\\theta$ along $\\theta - \\mu$, pulling the iterate toward the center of mass of nearby low-loss configurations.</li></ul>\n<p><strong>Comparison with <a href=\"#/paper/sharpness-aware-minimization-sam\">SAM</a>:</strong> Both methods leverage parameter-neighborhood geometry to improve generalization, but aggregate neighborhood information differently—Entropy-SGD integrates exponentially weighted loss volume via Langevin sampling, whereas SAM targets the worst-case adversarial perturbation within an $\\ell_p$ ball using a single extra gradient evaluation.</p>"
+    },
+    "zh": {
+      "pubDate": "2016.11",
+      "title": "Entropy-SGD：让梯度下降偏向宽阔的损失谷",
+      "institution": "UCLA · NYU · Politecnico di Torino · Microsoft Research",
+      "summaryHtml": "借鉴统计物理中的<strong>局部熵（Local Entropy）</strong>概念，避免高昂的 Hessian 特征值计算，将参数邻域内低损失解的指数加权体积写为优化目标，并通过内层随机梯度朗之万动力学（SGLD）采样引导参数收敛向宽阔平坦盆地。",
+      "takeawayHtml": "<strong>Takeaway：</strong> 用高斯核平滑的局部自由能积分刻画“宽谷体积”，与后来优化邻域最坏扰动的 SAM 构成了平坦极小值优化的两条经典技术路线（积分平均 vs. 极小极大）。",
+      "toc": [
+        {
+          "id": "sec-1",
+          "label": "泛化较好的解可能位于宽阔区域"
+        },
+        {
+          "id": "sec-2",
+          "label": "用局部熵描述宽阔区域"
+        },
+        {
+          "id": "sec-3",
+          "label": "两层优化过程与 SAM 对比"
+        }
+      ],
+      "marginNotes": [
+        {
+          "title": "优点标注 · Novelty",
+          "body": "将统计力学与约束满足问题中的局部熵（Local Entropy）引入深度网络优化，首次把“偏好宽谷”显式写成可微自由能泛函。"
+        },
+        {
+          "title": "优点标注 · Theory",
+          "body": "绕开高维神经网络不可计算的完整 Hessian 谱，用内层 SGLD 采样估计局部热力学均值，把积分梯度优雅化简为锚点与采样均值之差。"
+        }
+      ],
+      "sectionsHtml": "<h2 id=\"sec-1\">泛化较好的解可能位于宽阔区域</h2>\n<p>训练神经网络（neural network, NN）时，我们通常关注优化过程中的每一步：更新方向是什么、步长多大，以及训练损失是否下降。较少被直接讨论的问题是：优化结束后，参数 $\\theta_T$ 位于什么样的损失地形中？把损失地形（loss landscape）想象成山谷，最后落脚的位置是宽阔平坦的盆地，还是陡峭狭窄的深谷？</p>\n<figure class=\"article-user-figure\"><div class=\"article-figure-grid\"><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_1d.png\" alt=\"(a) 一维平坦损失景观\" loading=\"lazy\"><p>(a) 一维平坦损失景观</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_1d.png\" alt=\"(b) 一维尖锐损失景观\" loading=\"lazy\"><p>(b) 一维尖锐损失景观</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/flat_loss_2d.png\" alt=\"(c) 二维平坦损失景观\" loading=\"lazy\"><p>(c) 二维平坦损失景观</p></div><div class=\"article-figure-cell\"><img src=\"./figures/optimization/sharp_loss_2d.png\" alt=\"(d) 二维尖锐损失景观\" loading=\"lazy\"><p>(d) 二维尖锐损失景观</p></div></div><figcaption>图 1：一维与二维损失地形中的平坦区域和尖锐区域。</figcaption></figure>\n<p>一些研究通过实验观察到，泛化较好的模型参数往往位于损失地形中较宽的山谷（wide valley）内。例如，Entropy-SGD 检查了使用 Adam 在 MNIST 上训练的 CNN 的 Hessian 特征值分布：</p>\n<ol><li><strong>绝大多数方向曲率极小</strong>：约 94% 的方向上的特征值绝对值小于 $10^{-4}$。</li><li><strong>谱分布高度偏斜</strong>：正特征值呈长尾分布，最大值接近 40；负特征值的分布较短，最小值约为 $-0.46$。</li></ol>\n<p>这一结果说明，训练结束后同时具有较低训练损失和验证损失的参数，其周围往往存在大量曲率极小的平坦方向。即使常规优化器有时会由于随机噪声收敛到这类区域，那也属于隐式偏好；若希望解<strong>显式地偏向宽阔区域</strong>，就需要先把“宽阔”写成可计算的优化目标。由于直接计算完整 Hessian 及其谱代价过高，Entropy-SGD 转向统计物理中的<strong>局部熵（local entropy）</strong>，把一定范围内的低损失解整体贡献纳入目标中。</p>\n<h2 id=\"sec-2\">用局部熵描述宽阔区域</h2>\n<p>给定训练集 $\\mathcal{S}=\\lbrace(x_i,y_i)\\rbrace_{i=1}^n$、模型参数 $\\theta$ 和单样本损失 $\\ell(x,y;\\theta)$，经验训练损失为</p>\n<div class=\"math-block\">$$L_{\\mathcal{S}}(\\theta)\n= \\frac{1}{n}\\sum_{i=1}^{n}\\ell(x_i,y_i;\\theta).$$</div>\n<p>Entropy-SGD 定义参数 $\\theta$ 周围的局部熵为：</p>\n<div class=\"math-block\">$$F_{\\mathcal{S}}(\\theta,\\gamma)\n= \\log \\int_{\\theta'}\n\\exp\\!\\left(\n-L_{\\mathcal{S}}(\\theta')\n-\\frac{\\gamma}{2}\\lVert\\theta-\\theta'\\rVert_2^2\n\\right)\\,d\\theta'.$$</div>\n<p>其中 $\\theta'$ 是邻域内的候选参数，$\\gamma &gt; 0$ 是控制邻域范围的参数（scope）。被积函数同时对两种情况赋予较大权重：<strong>候选参数的训练损失低</strong>，以及<strong>候选参数离 $\\theta$ 较近</strong>。$\\gamma$ 越小，距离惩罚越弱，较远的候选解也能对局部熵产生明显贡献；$\\gamma$ 越大，局部熵越集中在 $\\theta$ 周围。</p>\n<p>因此，最大化 $F_{\\mathcal{S}}(\\theta,\\gamma)$ 会奖励邻域内聚集了大量低损失参数的解：若只有某个孤立窄点损失很低，积分体积十分有限；若低损失延伸到一片宽阔盆地，则会累积出更大的局部熵。相应地，Entropy-SGD 最小化局部熵的相反数：</p>\n<div class=\"math-block\">$$\\min_{\\theta}\\; -F_{\\mathcal{S}}(\\theta,\\gamma)\n= -\\log \\int_{\\theta'}\n\\exp\\!\\left(\n-L_{\\mathcal{S}}(\\theta')\n-\\frac{\\gamma}{2}\\lVert\\theta-\\theta'\\rVert_2^2\n\\right)\\,d\\theta'.$$</div>\n<h2 id=\"sec-3\">两层优化过程与 SAM 对比</h2>\n<p>Entropy-SGD 包含内外两层循环：</p>\n<ul><li><strong>内层循环（SGLD 采样）</strong>：使用随机梯度朗之万动力学（Stochastic Gradient Langevin Dynamics, SGLD）在当前参数 $\\theta$ 附近采样，估计局部吉布斯分布下的参数加权均值，从而近似局部熵关于 $\\theta$ 的梯度。</li><li><strong>外层循环（锚点更新）</strong>：沿估计出的局部熵梯度方向更新外层参数 $\\theta$，将其拉向宽阔低损失盆地的重心。</li></ul>\n<p><strong>与 <a href=\"#/paper/sharpness-aware-minimization-sam\">SAM</a> 的对比</strong>：Entropy-SGD 与 Sharpness-Aware Minimization (SAM) 都试图利用参数邻域的几何信息改善泛化，但建模角度互补——Entropy-SGD <strong>汇总邻域内低损失体积的指数加权积分</strong>（需多步内层采样），而 SAM <strong>寻找局部 $\\ell_p$ 球内的最坏对抗扰动并最小化该点损失</strong>（每步仅需额外一次梯度计算）。</p>"
+    },
+    "bibtex": "@inproceedings{chaudhari2017entropysgd,\n  title={Entropy-SGD: Biasing Gradient Descent into Wide Valleys},\n  author={Chaudhari, Pratik and Choromanska, Anna and Soatto, Stefano and LeCun, Yann and Baldassi, Carlo and Borgs, Christian and Chayes, Jennifer and Sagun, Levent and Zecchina, Riccardo},\n  booktitle={International Conference on Learning Representations (ICLR)},\n  year={2017},\n  url={https://openreview.net/forum?id=SJgIPJBFvH}\n}"
   }
 ];

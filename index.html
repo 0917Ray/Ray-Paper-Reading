@@ -6,8 +6,15 @@
   <title>Ray Paper Reading</title>
   <meta name="description" content="Curated machine learning paper reading notes with topic and writing-merit filters.">
 
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("theme") || localStorage.getItem("ray-theme-mode");
+      document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+    } catch (e) {}
+  </script>
+
   <!-- Local Core Stylesheet First (Zero external blocking!) -->
-  <link rel="stylesheet" href="./styles.css?v=c922f735">
+  <link rel="stylesheet" href="./styles.css?v=f40a2c69">
 
   <!-- Non-blocking Webfonts & KaTeX (Never blocks papers-data.js or app.js execution!) -->
   <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
@@ -30,7 +37,9 @@
         <span id="brand-title">Ray Paper Reading</span>
       </a>
 
-      <nav class="header-controls" aria-label="Language and theme">
+      <nav class="header-controls" aria-label="Navigation, language, and theme">
+        <a href="/" class="plain-toggle" id="home-link">← Homepage</a>
+
         <div class="text-switch" role="radiogroup" aria-label="Language">
           <button type="button" class="plain-toggle is-active" data-lang-btn="en">EN</button>
           <span class="slash-sep" aria-hidden="true">/</span>
@@ -115,12 +124,12 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <p id="footer-note">Ray Paper Reading</p>
+      <p><span id="footer-note">Ray Paper Reading</span> <span class="slash-sep" aria-hidden="true">·</span> <a href="/" id="footer-home-link">FANG Changrui · Homepage</a></p>
       <p><a href="https://github.com/0917Ray/Ray-Paper-Reading" target="_blank" rel="noopener">github.com/0917Ray/Ray-Paper-Reading</a></p>
     </div>
   </footer>
 
-  <script src="./papers-data.js?v=c922f735"></script>
-  <script src="./app.js?v=c922f735"></script>
+  <script src="./papers-data.js?v=f40a2c69"></script>
+  <script src="./app.js?v=f40a2c69"></script>
 </body>
 </html>
