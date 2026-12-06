@@ -6,28 +6,21 @@
   <title>Ray Paper Reading</title>
   <meta name="description" content="Curated machine learning paper reading notes with topic and writing-merit filters.">
 
-  <!-- Typography: E10 Sora (English & Digits) + C1 Noto Sans SC (Simplified Chinese) -->
+  <!-- Local Core Stylesheet First (Zero external blocking!) -->
+  <link rel="stylesheet" href="./styles.css?v=76f89724">
+
+  <!-- Non-blocking Webfonts & KaTeX (Never blocks papers-data.js or app.js execution!) -->
   <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
-
-  <!-- Sora (SIL OFL 1.1) -->
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/400.css">
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/500.css">
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/600.css">
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/700.css">
-
-  <!-- Noto Sans SC / 思源黑体 (SIL OFL 1.1) -->
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-400.css">
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-500.css">
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-700.css">
-  <link rel="stylesheet" href="https://fontsapi.zeoseven.com/69/main/result.css">
-
-  <!-- KaTeX Math Rendering -->
-  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/400.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/500.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/600.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/sora@5/700.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-400.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-500.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/@fontsource/noto-sans-sc@5/chinese-simplified-700.css" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://testingcf.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" media="print" onload="this.media='all'">
   <script defer src="https://testingcf.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://testingcf.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-
-  <link rel="stylesheet" href="./styles.css?v=76f89724">
 </head>
 <body>
   <header class="site-header" id="site-header">
