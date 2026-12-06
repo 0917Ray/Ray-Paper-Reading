@@ -76,6 +76,8 @@ window.SITE_I18N = {
     "footerNote": "Ray 论文精读"
   }
 };
+window.SITE_I18N.en.showingCount = function (s, t) { return s + ' / ' + t + ' papers'; };
+window.SITE_I18N.zh.showingCount = function (s, t) { return '共展示 ' + s + ' / ' + t + ' 篇'; };
 
 window.TOPIC_TAXONOMY = [
   {
