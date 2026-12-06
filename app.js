@@ -348,7 +348,13 @@
       return b.readDate.localeCompare(a.readDate);
     });
 
-    resultsBarEl.textContent = dict.showingCount(filtered.length, window.PAPERS_DATA.length);
+    const countText =
+      typeof dict.showingCount === "function"
+        ? dict.showingCount(filtered.length, window.PAPERS_DATA.length)
+        : state.lang === "zh"
+          ? "共展示 " + filtered.length + " / " + window.PAPERS_DATA.length + " 篇"
+          : filtered.length + " / " + window.PAPERS_DATA.length + " papers";
+    resultsBarEl.textContent = countText;
     resetBtn.hidden = !hasAnyActiveFilter();
 
     if (filtered.length === 0) {
