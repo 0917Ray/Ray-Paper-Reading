@@ -255,7 +255,7 @@
       { id: "all", label: dict.allOption, count: total },
       ...window.MERIT_TAXONOMY.map((item) => ({
         id: item.id,
-        label: item[state.lang],
+        label: "✦ " + item[state.lang],
         count: window.PAPERS_DATA.filter((p) => p.merits.includes(item.id)).length
       }))
     ];
@@ -394,7 +394,7 @@
         const meritButtonsHtml = paper.merits
           .map((meritId) => {
             const isAct = state.activeMerit === meritId ? " is-active" : "";
-            return `<button type="button" class="inline-filter-trigger trigger-merit${isAct}" data-inline-merit="${escapeHtml(meritId)}">${escapeHtml(getMeritLabel(meritId))}</button>`;
+            return `<button type="button" class="inline-filter-trigger trigger-merit${isAct}" data-inline-merit="${escapeHtml(meritId)}"><span class="merit-star" aria-hidden="true">✦</span>${escapeHtml(getMeritLabel(meritId))}</button>`;
           })
           .join("");
 
@@ -497,7 +497,7 @@
       .map(
         (note) => `
         <div class="margin-note">
-          <strong>${escapeHtml(note.title)}</strong>
+          <strong>✦ ${escapeHtml(note.title)}</strong>
           <span>${escapeHtml(note.body)}</span>
         </div>
       `
@@ -505,7 +505,7 @@
       .join("");
 
     const topicsText = paper.topics.map((id) => "#" + getTopicLabel(id)).join("  ·  ");
-    const meritsText = paper.merits.map((id) => getMeritLabel(id)).join("  ·  ");
+    const meritsText = paper.merits.map((id) => "✦ " + getMeritLabel(id)).join("  ·  ");
 
     const userFigureBlock = hasFigure
       ? `<figure class="article-user-figure">

@@ -560,6 +560,11 @@ html[data-lang="zh"] .entry-title {
   color: var(--ink-strong);
 }
 
+.trigger-merit .merit-star {
+  color: var(--glaze);
+  margin-right: 0.24rem;
+}
+
 .trigger-merit:hover,
 .trigger-merit.is-active {
   color: var(--glaze);
