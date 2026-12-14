@@ -7,10 +7,10 @@
 
   const state = {
     lang: "en",
-    activeTopic: "all",
-    activeMerit: "all",
-    activeVenue: "all",
-    activeYear: "all",
+    activeTopics: new Set(),
+    activeMerits: new Set(),
+    activeVenues: new Set(),
+    activeYears: new Set(),
     sortBy: "readDesc",
     query: ""
   };
@@ -66,12 +66,24 @@
     return found ? found[state.lang] : meritId;
   }
 
+  function toggleMultiSelect(selectedSet, clickedId) {
+    if (!clickedId || clickedId === "all") {
+      selectedSet.clear();
+      return;
+    }
+    if (selectedSet.has(clickedId)) {
+      selectedSet.delete(clickedId);
+    } else {
+      selectedSet.add(clickedId);
+    }
+  }
+
   function hasAnyActiveFilter() {
     return (
-      state.activeTopic !== "all" ||
-      state.activeMerit !== "all" ||
-      state.activeVenue !== "all" ||
-      state.activeYear !== "all" ||
+      state.activeTopics.size > 0 ||
+      state.activeMerits.size > 0 ||
+      state.activeVenues.size > 0 ||
+      state.activeYears.size > 0 ||
       state.query.trim() !== ""
     );
   }
@@ -204,28 +216,28 @@
     });
   }
 
-  /* Helper to render an axis tab strip */
-  function bindAxisRow(containerEl, items, activeValue, attrName, onSelect) {
+  /* Helper to render a multi-select axis tab strip */
+  function bindAxisRow(containerEl, items, selectedSet, attrName, onToggle) {
     containerEl.innerHTML = items
-      .map(
-        (item) => `
+      .map((item) => {
+        const isSelected = item.id === "all" ? selectedSet.size === 0 : selectedSet.has(item.id);
+        return `
         <button
           type="button"
           role="tab"
           class="axis-tab"
           ${attrName}="${escapeHtml(item.id)}"
-          aria-selected="${activeValue === item.id ? "true" : "false"}"
+          aria-selected="${isSelected ? "true" : "false"}"
         >
           ${escapeHtml(item.label)}<span class="axis-count">(${item.count})</span>
         </button>
-      `
-      )
+      `;
+      })
       .join("");
 
     containerEl.querySelectorAll("[" + attrName + "]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const clicked = btn.getAttribute(attrName);
-        onSelect(activeValue === clicked && clicked !== "all" ? "all" : clicked);
+        onToggle(btn.getAttribute(attrName));
       });
     });
   }
@@ -244,8 +256,8 @@
         count: window.PAPERS_DATA.filter((p) => p.topics.includes(item.id)).length
       }))
     ];
-    bindAxisRow(topicFiltersEl, topicItems, state.activeTopic, "data-topic", (val) => {
-      state.activeTopic = val;
+    bindAxisRow(topicFiltersEl, topicItems, state.activeTopics, "data-topic", (clicked) => {
+      toggleMultiSelect(state.activeTopics, clicked);
       renderFilterAxes();
       renderPaperList();
     });
@@ -259,8 +271,8 @@
         count: window.PAPERS_DATA.filter((p) => p.merits.includes(item.id)).length
       }))
     ];
-    bindAxisRow(meritFiltersEl, meritItems, state.activeMerit, "data-merit", (val) => {
-      state.activeMerit = val;
+    bindAxisRow(meritFiltersEl, meritItems, state.activeMerits, "data-merit", (clicked) => {
+      toggleMultiSelect(state.activeMerits, clicked);
       renderFilterAxes();
       renderPaperList();
     });
@@ -286,8 +298,8 @@
         count: window.PAPERS_DATA.filter((p) => p.venueTag === v).length
       }))
     ];
-    bindAxisRow(venueFiltersEl, venueItems, state.activeVenue, "data-venue", (val) => {
-      state.activeVenue = val;
+    bindAxisRow(venueFiltersEl, venueItems, state.activeVenues, "data-venue", (clicked) => {
+      toggleMultiSelect(state.activeVenues, clicked);
       renderFilterAxes();
       renderPaperList();
     });
@@ -304,8 +316,8 @@
         count: window.PAPERS_DATA.filter((p) => String(p.year) === yr).length
       }))
     ];
-    bindAxisRow(yearFiltersEl, yearItems, state.activeYear, "data-year", (val) => {
-      state.activeYear = val;
+    bindAxisRow(yearFiltersEl, yearItems, state.activeYears, "data-year", (clicked) => {
+      toggleMultiSelect(state.activeYears, clicked);
       renderFilterAxes();
       renderPaperList();
     });
@@ -315,16 +327,22 @@
 
   /* Filter & Sort Papers */
   function matchesPaper(paper, q) {
-    if (state.activeTopic !== "all" && !paper.topics.includes(state.activeTopic)) {
+    if (
+      state.activeTopics.size > 0 &&
+      !paper.topics.some((tp) => state.activeTopics.has(tp))
+    ) {
       return false;
     }
-    if (state.activeMerit !== "all" && !paper.merits.includes(state.activeMerit)) {
+    if (
+      state.activeMerits.size > 0 &&
+      !paper.merits.some((m) => state.activeMerits.has(m))
+    ) {
       return false;
     }
-    if (state.activeVenue !== "all" && paper.venueTag !== state.activeVenue) {
+    if (state.activeVenues.size > 0 && !state.activeVenues.has(paper.venueTag)) {
       return false;
     }
-    if (state.activeYear !== "all" && String(paper.year) !== state.activeYear) {
+    if (state.activeYears.size > 0 && !state.activeYears.has(String(paper.year))) {
       return false;
     }
     if (!q) return true;
@@ -386,14 +404,14 @@
 
         const topicButtonsHtml = paper.topics
           .map((topicId) => {
-            const isAct = state.activeTopic === topicId ? " is-active" : "";
+            const isAct = state.activeTopics.has(topicId) ? " is-active" : "";
             return `<button type="button" class="inline-filter-trigger trigger-topic${isAct}" data-inline-topic="${escapeHtml(topicId)}">#${escapeHtml(getTopicLabel(topicId))}</button>`;
           })
           .join("");
 
         const meritButtonsHtml = paper.merits
           .map((meritId) => {
-            const isAct = state.activeMerit === meritId ? " is-active" : "";
+            const isAct = state.activeMerits.has(meritId) ? " is-active" : "";
             return `<button type="button" class="inline-filter-trigger trigger-merit${isAct}" data-inline-merit="${escapeHtml(meritId)}"><span class="merit-star" aria-hidden="true">✦</span>${escapeHtml(getMeritLabel(meritId))}</button>`;
           })
           .join("");
@@ -445,8 +463,7 @@
 
     threadsContainer.querySelectorAll("[data-inline-topic]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-inline-topic");
-        state.activeTopic = state.activeTopic === id ? "all" : id;
+        toggleMultiSelect(state.activeTopics, btn.getAttribute("data-inline-topic"));
         renderFilterAxes();
         renderPaperList();
       });
@@ -454,8 +471,7 @@
 
     threadsContainer.querySelectorAll("[data-inline-merit]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const id = btn.getAttribute("data-inline-merit");
-        state.activeMerit = state.activeMerit === id ? "all" : id;
+        toggleMultiSelect(state.activeMerits, btn.getAttribute("data-inline-merit"));
         renderFilterAxes();
         renderPaperList();
       });
@@ -463,8 +479,7 @@
 
     threadsContainer.querySelectorAll("[data-inline-venue]").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const v = btn.getAttribute("data-inline-venue");
-        state.activeVenue = state.activeVenue === v ? "all" : v;
+        toggleMultiSelect(state.activeVenues, btn.getAttribute("data-inline-venue"));
         renderFilterAxes();
         renderPaperList();
       });
@@ -637,10 +652,10 @@
   });
 
   resetBtn.addEventListener("click", () => {
-    state.activeTopic = "all";
-    state.activeMerit = "all";
-    state.activeVenue = "all";
-    state.activeYear = "all";
+    state.activeTopics.clear();
+    state.activeMerits.clear();
+    state.activeVenues.clear();
+    state.activeYears.clear();
     state.query = "";
     searchInput.value = "";
     renderFilterAxes();

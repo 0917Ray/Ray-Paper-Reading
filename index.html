@@ -14,7 +14,7 @@
   </script>
 
   <!-- Local Core Stylesheet First (Zero external blocking!) -->
-  <link rel="stylesheet" href="./styles.css?v=5362fb96">
+  <link rel="stylesheet" href="./styles.css?v=66c2f428">
 
   <!-- Non-blocking Webfonts & KaTeX (Never blocks papers-data.js or app.js execution!) -->
   <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
@@ -65,22 +65,22 @@
       <section class="filter-panel" aria-label="Filter papers">
         <div class="filter-axis-row">
           <span class="axis-label" id="topic-axis-label">Topic</span>
-          <div class="axis-options" id="topic-filters" role="tablist"></div>
+          <div class="axis-options" id="topic-filters" role="tablist" aria-multiselectable="true"></div>
         </div>
 
         <div class="filter-axis-row">
           <span class="axis-label" id="merit-axis-label">Merit</span>
-          <div class="axis-options" id="merit-filters" role="tablist"></div>
+          <div class="axis-options" id="merit-filters" role="tablist" aria-multiselectable="true"></div>
         </div>
 
         <div class="filter-axis-row">
           <span class="axis-label" id="venue-axis-label">Venue</span>
-          <div class="axis-options" id="venue-filters" role="tablist"></div>
+          <div class="axis-options" id="venue-filters" role="tablist" aria-multiselectable="true"></div>
         </div>
 
         <div class="filter-axis-row">
           <span class="axis-label" id="year-axis-label">Year</span>
-          <div class="axis-options" id="year-filters" role="tablist"></div>
+          <div class="axis-options" id="year-filters" role="tablist" aria-multiselectable="true"></div>
         </div>
 
         <div class="filter-toolbar">
@@ -129,7 +129,7 @@
     </div>
   </footer>
 
-  <script src="./papers-data.js?v=5362fb96"></script>
-  <script src="./app.js?v=5362fb96"></script>
+  <script src="./papers-data.js?v=66c2f428"></script>
+  <script src="./app.js?v=66c2f428"></script>
 </body>
 </html>
