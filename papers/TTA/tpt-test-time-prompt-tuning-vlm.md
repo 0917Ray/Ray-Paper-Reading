@@ -1,5 +1,8 @@
 ---
 slug: tpt-test-time-prompt-tuning-vlm
+method: TPT
+teaser_en: "Single-image test-time soft prompt tuning for CLIP via confidence-filtered marginal entropy"
+teaser_zh: "单张测试图像多视图置信度筛选与边缘熵最小化，零样本在线微调 CLIP 连续文本提示"
 venue: NeurIPS 2022
 venue_tag: NeurIPS
 year: 2022

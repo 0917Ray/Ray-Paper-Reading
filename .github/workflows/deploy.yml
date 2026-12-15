@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -26,8 +26,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build paper data from Markdown notes
+      - name: Build paper data, README, TOPICS, and SVG assets from Markdown notes
         run: python3 scripts/build.py
+
+      - name: Auto-commit regenerated README / TOPICS / site bundle if needed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain README.md TOPICS.md papers-data.js index.html assets/)" ]; then
+            git add README.md TOPICS.md papers-data.js index.html assets/
+            git commit -m "chore: sync generated README, TOPICS, and site bundle [skip ci]"
+            git push
+          fi
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

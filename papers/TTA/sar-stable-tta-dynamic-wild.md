@@ -1,5 +1,8 @@
 ---
 slug: sar-stable-tta-dynamic-wild
+method: SAR
+teaser_en: "Batch-agnostic GN/LN + reliable sample filtering & SAM flat-minima adaptation in wild streams"
+teaser_zh: "批次无关归一化（GN/LN）结合低熵可靠样本筛选与 SAM 平坦极小值优化，攻克动态开放流坍缩"
 venue: ICLR 2023 Oral
 venue_tag: ICLR
 year: 2023

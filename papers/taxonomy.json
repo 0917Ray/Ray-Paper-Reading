@@ -6,12 +6,19 @@
       "darkOffLabel": "Dark",
       "darkOnLabel": "Light",
       "heroTitle": "Paper Reading Thread",
-      "heroLeadHtml": "Papers from my regular reading, each annotated with specific merits worth revisiting.",
-      "searchPlaceholder": "Filter by keyword, author, institution...",
+      "starLabel": "GitHub Stars",
+      "starTitle": "View and star 0917Ray/Ray-Paper-Reading on GitHub",
+      "heroLeadHtml": "Papers from my regular reading, each annotated with mathematical derivations and specific craft merits worth revisiting.",
+      "searchPlaceholder": "Filter by keyword, method, author, institution...",
       "sortLabel": "Sort",
       "sortRead": "Read",
       "sortPub": "Published",
       "resetBtn": "Reset",
+      "activeFilterPrefix": "Filtered by · ",
+      "summaryLabel": "Summary",
+      "expandAllSummaries": "Expand all summaries",
+      "collapseAllSummaries": "Collapse all summaries",
+      "collapseMeta": "Less",
       "topicAxis": "Topic",
       "meritAxis": "Merit",
       "venueAxis": "Venue",
@@ -33,8 +40,8 @@
       "openPaper": "arXiv / Proceedings ↗",
       "tocHeading": "Contents",
       "bibtexHeading": "BibTeX",
-      "copyBibtex": "Copy",
-      "copiedBibtex": "Copied ✓",
+      "copyBibtex": "Copy BibTeX",
+      "copiedBibtex": "Copied BibTeX",
       "homeLink": "← Homepage",
       "footerHomeLink": "FANG Changrui · Homepage",
       "footerNote": "Ray Paper Reading"
@@ -45,15 +52,22 @@
       "darkOffLabel": "夜读",
       "darkOnLabel": "日间",
       "heroTitle": "Paper Reading Thread",
-      "heroLeadHtml": "平时读到的好论文记录，每篇都标注了值得借鉴的优点（Merits）。",
-      "searchPlaceholder": "检索标题、作者、机构、刊物或核心概念...",
+      "starLabel": "GitHub Stars",
+      "starTitle": "前往 GitHub 查看或 Star 0917Ray/Ray-Paper-Reading",
+      "heroLeadHtml": "平时读到的好论文记录，每篇均整理关键公式推导并标注值得借鉴的写作与研究优点（Merits）。",
+      "searchPlaceholder": "检索标题、方法简称、作者、机构、刊物或核心概念...",
       "sortLabel": "排序",
       "sortRead": "阅读时间",
       "sortPub": "发表时间",
       "resetBtn": "重置",
+      "activeFilterPrefix": "当前筛选 · ",
+      "summaryLabel": "核心摘要",
+      "expandAllSummaries": "展开全部摘要",
+      "collapseAllSummaries": "收起全部摘要",
+      "collapseMeta": "收起",
       "topicAxis": "研究主题",
       "meritAxis": "亮点优点",
-      "venueAxis": "发表会议",
+      "venueAxis": "发表刊物",
       "yearAxis": "发表年份",
       "allOption": "全部",
       "readPrefix": "阅读 · ",
@@ -72,32 +86,112 @@
       "openPaper": "打开原论文 ↗",
       "tocHeading": "本篇大纲",
       "bibtexHeading": "BibTeX 引用",
-      "copyBibtex": "复制",
-      "copiedBibtex": "已复制 ✓",
+      "copyBibtex": "复制 BibTeX",
+      "copiedBibtex": "已复制 BibTeX",
       "homeLink": "← 个人主页",
       "footerHomeLink": "方昌瑞 · 个人主页",
       "footerNote": "Ray 论文精读"
     }
   },
   "topics": [
-    { "id": "TTA", "en": "TTA", "zh": "TTA" },
-    { "id": "TTT", "en": "TTT", "zh": "TTT" },
-    { "id": "CV", "en": "CV", "zh": "CV" },
-    { "id": "VLM", "en": "VLM", "zh": "VLM" },
-    { "id": "LLM", "en": "LLM", "zh": "LLM" },
-    { "id": "Optimization", "en": "Optimization", "zh": "优化算法" },
-    { "id": "Landscape", "en": "Landscape", "zh": "损失地形" },
-    { "id": "Synthetic Data", "en": "Synthetic Data", "zh": "合成数据" },
-    { "id": "Theory", "en": "Theory", "zh": "理论分析" },
-    { "id": "EBM", "en": "EBM", "zh": "能量模型" }
+    {
+      "id": "TTA",
+      "en": "TTA",
+      "zh": "TTA",
+      "desc": "Source-free test-time adaptation under distribution shifts via online entropy, sharpness, or energy objectives."
+    },
+    {
+      "id": "TTT",
+      "en": "TTT",
+      "zh": "TTT",
+      "desc": "Instance-wise or batch inference-time parameter updates adapting representations dynamically at test time."
+    },
+    {
+      "id": "Optimization",
+      "en": "Optimization",
+      "zh": "优化算法",
+      "desc": "Min-max neighborhood perturbations, SGLD local-entropy smoothing, and generalization-aware optimizers."
+    },
+    {
+      "id": "Landscape",
+      "en": "Landscape",
+      "zh": "损失地形",
+      "desc": "Loss-surface geometry, flat vs. sharp basins, Hessian eigenvalue spectra, and wide-valley selection."
+    },
+    {
+      "id": "Theory",
+      "en": "Theory",
+      "zh": "理论分析",
+      "desc": "PAC-Bayes generalization bounds, high-dimensional random matrix asymptotics, and statistical mechanics."
+    },
+    {
+      "id": "Synthetic Data",
+      "en": "Synthetic Data",
+      "zh": "合成数据",
+      "desc": "Generative data selection, second-order feature covariance matching, and real-synthetic training dynamics."
+    },
+    {
+      "id": "VLM",
+      "en": "VLM",
+      "zh": "VLM",
+      "desc": "Pretrained vision-language models (such as CLIP) and zero-shot test-time prompt adaptation."
+    },
+    {
+      "id": "EBM",
+      "en": "EBM",
+      "zh": "能量模型",
+      "desc": "Energy-based reinterpretation of discriminative logits, Helmholtz free energy, and Langevin contrastive divergence."
+    },
+    {
+      "id": "CV",
+      "en": "CV",
+      "zh": "CV",
+      "desc": "Visual representation learning, corruption robustness benchmarks, and out-of-distribution image recognition."
+    },
+    {
+      "id": "LLM",
+      "en": "LLM",
+      "zh": "LLM",
+      "desc": "Large language model data curation principles and high-dimensional scaling behavior."
+    }
   ],
   "merits": [
-    { "id": "novelty", "en": "Novelty", "zh": "Novelty · 视角新颖" },
-    { "id": "introduction", "en": "Introduction", "zh": "Introduction · 引言典范" },
-    { "id": "figure", "en": "Figure", "zh": "Figure · 配图惊艳" },
-    { "id": "theory", "en": "Theory", "zh": "Theory · 推导扎实" },
-    { "id": "experiments", "en": "Experiments", "zh": "Experiments · 实验诊断强" },
-    { "id": "simplicity", "en": "Simplicity", "zh": "Simplicity · 极简有效" }
+    {
+      "id": "novelty",
+      "en": "Novelty",
+      "zh": "Novelty · 视角新颖",
+      "desc": "Reframing an established problem through an unexpected theoretical lens (e.g., EBM, statistical physics, RMT)."
+    },
+    {
+      "id": "theory",
+      "en": "Theory",
+      "zh": "Theory · 推导扎实",
+      "desc": "Clean mathematical derivations that translate directly into practical, actionable algorithmic rules."
+    },
+    {
+      "id": "introduction",
+      "en": "Introduction",
+      "zh": "Introduction · 引言典范",
+      "desc": "Problem-driven Section 1 framing that exposes hidden assumptions or sharpens a falsifiable question immediately."
+    },
+    {
+      "id": "simplicity",
+      "en": "Simplicity",
+      "zh": "Simplicity · 极简有效",
+      "desc": "Minimal plug-and-play wrappers with zero ad-hoc module stacking that become canonical community baselines."
+    },
+    {
+      "id": "experiments",
+      "en": "Experiments",
+      "zh": "Experiments · 实验诊断强",
+      "desc": "Diagnostic ablations and failure-mode experiments that justify every design decision empirically."
+    },
+    {
+      "id": "figure",
+      "en": "Figure",
+      "zh": "Figure · 配图惊艳",
+      "desc": "Geometric schematics and landscape visualizations that communicate the core mechanism in a single glance."
+    }
   ],
   "venues": ["ICLR", "NeurIPS", "ICML", "CVPR", "ICCV", "ECCV", "ACL", "arXiv"]
 }

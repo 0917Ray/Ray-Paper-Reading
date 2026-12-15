@@ -1,5 +1,8 @@
 ---
 slug: example-paper-slug
+method: ShortName
+teaser_en: "Concise one-line core mechanism & theoretical insight"
+teaser_zh: "一句话概括核心机制与理论/实验洞察"
 venue: ICLR 2026
 venue_tag: ICLR
 year: 2026

@@ -1,5 +1,8 @@
 ---
 slug: high-dim-synthetic-data-selection
+method: SynData-Cov
+teaser_en: "High-dimensional RMT proof: mean shift is irrelevant, second-order covariance matching is optimal"
+teaser_zh: "高维随机矩阵理论严格证明：合成数据一阶均值偏移无关，二阶特征协方差对齐最优"
 venue: ICLR 2026 Oral
 venue_tag: ICLR
 year: 2026

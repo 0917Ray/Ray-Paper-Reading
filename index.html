@@ -4,17 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ray Paper Reading</title>
-  <meta name="description" content="Curated machine learning paper reading notes with topic and writing-merit filters.">
+  <meta name="description" content="Curated machine learning paper reading notes with mathematical derivations, topic filters, and writing-merit annotations.">
 
   <script>
     try {
       var savedTheme = localStorage.getItem("theme") || localStorage.getItem("ray-theme-mode");
       document.documentElement.setAttribute("data-theme", savedTheme === "dark" ? "dark" : "light");
+      var urlLang = new URLSearchParams(window.location.search).get("lang");
+      var initLang = (urlLang === "en" || urlLang === "zh") ? urlLang : localStorage.getItem("ray-site-lang");
+      if (initLang === "en" || initLang === "zh") {
+        document.documentElement.setAttribute("data-lang", initLang);
+        document.documentElement.setAttribute("lang", initLang === "zh" ? "zh-CN" : "en");
+        if (urlLang === "en" || urlLang === "zh") {
+          localStorage.setItem("ray-site-lang", urlLang);
+        }
+      }
     } catch (e) {}
   </script>
 
   <!-- Local Core Stylesheet First (Zero external blocking!) -->
-  <link rel="stylesheet" href="./styles.css?v=66c2f428">
+  <link rel="stylesheet" href="./styles.css?v=4abc6fa2">
 
   <!-- Non-blocking Webfonts & KaTeX (Never blocks papers-data.js or app.js execution!) -->
   <link rel="preconnect" href="https://testingcf.jsdelivr.net" crossorigin>
@@ -55,9 +64,26 @@
     <!-- Thread index view -->
     <div id="thread-view" class="thread-view">
       <section class="masthead-intro">
-        <h1 class="thread-title" id="hero-title">Paper Reading Thread</h1>
+        <div class="masthead-title-row">
+          <h1 class="thread-title" id="hero-title">Paper Reading Thread</h1>
+          <a
+            href="https://github.com/0917Ray/Ray-Paper-Reading"
+            target="_blank"
+            rel="noopener"
+            class="repo-star-link"
+            id="repo-star-link"
+          >
+            <svg class="repo-star-icon" width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+              <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
+            </svg>
+            <span id="repo-star-label">GitHub Stars</span>
+            <span class="slash-sep" id="repo-star-sep" aria-hidden="true" hidden>·</span>
+            <strong class="repo-star-num" id="repo-star-count" hidden></strong>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <p class="thread-lead" id="hero-lead">
-          Papers from my regular reading, each annotated with specific merits worth revisiting.
+          Papers from my regular reading, each annotated with mathematical derivations and specific craft merits worth revisiting.
         </p>
       </section>
 
@@ -92,7 +118,7 @@
             <input
               type="search"
               id="search-input"
-              placeholder="Filter by keyword, author, institution..."
+              placeholder="Filter by keyword, method, author, institution..."
               autocomplete="off"
             >
           </div>
@@ -109,7 +135,13 @@
         </div>
       </section>
 
-      <div class="results-bar" id="results-bar"></div>
+      <div class="results-bar" id="results-bar">
+        <span id="results-count"></span>
+        <div class="results-bar-right">
+          <span class="sync-hint" id="active-summary"></span>
+          <button type="button" class="plain-toggle" id="toggle-all-summaries-btn">Expand all summaries</button>
+        </div>
+      </div>
 
       <section id="threads-container" class="threads-container" aria-live="polite">
         <!-- Populated by app.js -->
@@ -129,7 +161,7 @@
     </div>
   </footer>
 
-  <script src="./papers-data.js?v=66c2f428"></script>
-  <script src="./app.js?v=66c2f428"></script>
+  <script src="./papers-data.js?v=4abc6fa2"></script>
+  <script src="./app.js?v=4abc6fa2"></script>
 </body>
 </html>

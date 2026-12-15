@@ -7,12 +7,19 @@ window.SITE_I18N = {
     "darkOffLabel": "Dark",
     "darkOnLabel": "Light",
     "heroTitle": "Paper Reading Thread",
-    "heroLeadHtml": "Papers from my regular reading, each annotated with specific merits worth revisiting.",
-    "searchPlaceholder": "Filter by keyword, author, institution...",
+    "starLabel": "GitHub Stars",
+    "starTitle": "View and star 0917Ray/Ray-Paper-Reading on GitHub",
+    "heroLeadHtml": "Papers from my regular reading, each annotated with mathematical derivations and specific craft merits worth revisiting.",
+    "searchPlaceholder": "Filter by keyword, method, author, institution...",
     "sortLabel": "Sort",
     "sortRead": "Read",
     "sortPub": "Published",
     "resetBtn": "Reset",
+    "activeFilterPrefix": "Filtered by · ",
+    "summaryLabel": "Summary",
+    "expandAllSummaries": "Expand all summaries",
+    "collapseAllSummaries": "Collapse all summaries",
+    "collapseMeta": "Less",
     "topicAxis": "Topic",
     "meritAxis": "Merit",
     "venueAxis": "Venue",
@@ -34,8 +41,8 @@ window.SITE_I18N = {
     "openPaper": "arXiv / Proceedings ↗",
     "tocHeading": "Contents",
     "bibtexHeading": "BibTeX",
-    "copyBibtex": "Copy",
-    "copiedBibtex": "Copied ✓",
+    "copyBibtex": "Copy BibTeX",
+    "copiedBibtex": "Copied BibTeX",
     "homeLink": "← Homepage",
     "footerHomeLink": "FANG Changrui · Homepage",
     "footerNote": "Ray Paper Reading"
@@ -46,15 +53,22 @@ window.SITE_I18N = {
     "darkOffLabel": "夜读",
     "darkOnLabel": "日间",
     "heroTitle": "Paper Reading Thread",
-    "heroLeadHtml": "平时读到的好论文记录，每篇都标注了值得借鉴的优点（Merits）。",
-    "searchPlaceholder": "检索标题、作者、机构、刊物或核心概念...",
+    "starLabel": "GitHub Stars",
+    "starTitle": "前往 GitHub 查看或 Star 0917Ray/Ray-Paper-Reading",
+    "heroLeadHtml": "平时读到的好论文记录，每篇均整理关键公式推导并标注值得借鉴的写作与研究优点（Merits）。",
+    "searchPlaceholder": "检索标题、方法简称、作者、机构、刊物或核心概念...",
     "sortLabel": "排序",
     "sortRead": "阅读时间",
     "sortPub": "发表时间",
     "resetBtn": "重置",
+    "activeFilterPrefix": "当前筛选 · ",
+    "summaryLabel": "核心摘要",
+    "expandAllSummaries": "展开全部摘要",
+    "collapseAllSummaries": "收起全部摘要",
+    "collapseMeta": "收起",
     "topicAxis": "研究主题",
     "meritAxis": "亮点优点",
-    "venueAxis": "发表会议",
+    "venueAxis": "发表刊物",
     "yearAxis": "发表年份",
     "allOption": "全部",
     "readPrefix": "阅读 · ",
@@ -73,66 +87,76 @@ window.SITE_I18N = {
     "openPaper": "打开原论文 ↗",
     "tocHeading": "本篇大纲",
     "bibtexHeading": "BibTeX 引用",
-    "copyBibtex": "复制",
-    "copiedBibtex": "已复制 ✓",
+    "copyBibtex": "复制 BibTeX",
+    "copiedBibtex": "已复制 BibTeX",
     "homeLink": "← 个人主页",
     "footerHomeLink": "方昌瑞 · 个人主页",
     "footerNote": "Ray 论文精读"
   }
 };
-window.SITE_I18N.en.showingCount = function (s, t) { return s + ' / ' + t + ' papers'; };
-window.SITE_I18N.zh.showingCount = function (s, t) { return '共展示 ' + s + ' / ' + t + ' 篇'; };
+window.SITE_I18N.en.showingCount = function (s, t) { return s + ' / ' + t + (t === 1 ? ' paper' : ' papers'); };
+window.SITE_I18N.zh.showingCount = function (s, t) { return '共展示 ' + s + ' / ' + t + ' 篇论文'; };
 
 window.TOPIC_TAXONOMY = [
   {
     "id": "TTA",
     "en": "TTA",
-    "zh": "TTA"
+    "zh": "TTA",
+    "desc": "Source-free test-time adaptation under distribution shifts via online entropy, sharpness, or energy objectives."
   },
   {
     "id": "TTT",
     "en": "TTT",
-    "zh": "TTT"
-  },
-  {
-    "id": "CV",
-    "en": "CV",
-    "zh": "CV"
-  },
-  {
-    "id": "VLM",
-    "en": "VLM",
-    "zh": "VLM"
-  },
-  {
-    "id": "LLM",
-    "en": "LLM",
-    "zh": "LLM"
+    "zh": "TTT",
+    "desc": "Instance-wise or batch inference-time parameter updates adapting representations dynamically at test time."
   },
   {
     "id": "Optimization",
     "en": "Optimization",
-    "zh": "优化算法"
+    "zh": "优化算法",
+    "desc": "Min-max neighborhood perturbations, SGLD local-entropy smoothing, and generalization-aware optimizers."
   },
   {
     "id": "Landscape",
     "en": "Landscape",
-    "zh": "损失地形"
-  },
-  {
-    "id": "Synthetic Data",
-    "en": "Synthetic Data",
-    "zh": "合成数据"
+    "zh": "损失地形",
+    "desc": "Loss-surface geometry, flat vs. sharp basins, Hessian eigenvalue spectra, and wide-valley selection."
   },
   {
     "id": "Theory",
     "en": "Theory",
-    "zh": "理论分析"
+    "zh": "理论分析",
+    "desc": "PAC-Bayes generalization bounds, high-dimensional random matrix asymptotics, and statistical mechanics."
+  },
+  {
+    "id": "Synthetic Data",
+    "en": "Synthetic Data",
+    "zh": "合成数据",
+    "desc": "Generative data selection, second-order feature covariance matching, and real-synthetic training dynamics."
+  },
+  {
+    "id": "VLM",
+    "en": "VLM",
+    "zh": "VLM",
+    "desc": "Pretrained vision-language models (such as CLIP) and zero-shot test-time prompt adaptation."
   },
   {
     "id": "EBM",
     "en": "EBM",
-    "zh": "能量模型"
+    "zh": "能量模型",
+    "desc": "Energy-based reinterpretation of discriminative logits, Helmholtz free energy, and Langevin contrastive divergence."
+  },
+  {
+    "id": "CV",
+    "en": "CV",
+    "zh": "CV",
+    "desc": "Visual representation learning, corruption robustness benchmarks, and out-of-distribution image recognition."
+  },
+  {
+    "id": "LLM",
+    "en": "LLM",
+    "zh": "LLM",
+    "desc": "Large language model data curation principles and high-dimensional scaling behavior."
   }
 ];
 
@@ -140,32 +164,38 @@ window.MERIT_TAXONOMY = [
   {
     "id": "novelty",
     "en": "Novelty",
-    "zh": "Novelty · 视角新颖"
-  },
-  {
-    "id": "introduction",
-    "en": "Introduction",
-    "zh": "Introduction · 引言典范"
-  },
-  {
-    "id": "figure",
-    "en": "Figure",
-    "zh": "Figure · 配图惊艳"
+    "zh": "Novelty · 视角新颖",
+    "desc": "Reframing an established problem through an unexpected theoretical lens (e.g., EBM, statistical physics, RMT)."
   },
   {
     "id": "theory",
     "en": "Theory",
-    "zh": "Theory · 推导扎实"
+    "zh": "Theory · 推导扎实",
+    "desc": "Clean mathematical derivations that translate directly into practical, actionable algorithmic rules."
   },
   {
-    "id": "experiments",
-    "en": "Experiments",
-    "zh": "Experiments · 实验诊断强"
+    "id": "introduction",
+    "en": "Introduction",
+    "zh": "Introduction · 引言典范",
+    "desc": "Problem-driven Section 1 framing that exposes hidden assumptions or sharpens a falsifiable question immediately."
   },
   {
     "id": "simplicity",
     "en": "Simplicity",
-    "zh": "Simplicity · 极简有效"
+    "zh": "Simplicity · 极简有效",
+    "desc": "Minimal plug-and-play wrappers with zero ad-hoc module stacking that become canonical community baselines."
+  },
+  {
+    "id": "experiments",
+    "en": "Experiments",
+    "zh": "Experiments · 实验诊断强",
+    "desc": "Diagnostic ablations and failure-mode experiments that justify every design decision empirically."
+  },
+  {
+    "id": "figure",
+    "en": "Figure",
+    "zh": "Figure · 配图惊艳",
+    "desc": "Geometric schematics and landscape visualizations that communicate the core mechanism in a single glance."
   }
 ];
 
@@ -183,7 +213,10 @@ window.VENUE_TAXONOMY = [
 window.PAPERS_DATA = [
   {
     "slug": "high-dim-synthetic-data-selection",
+    "method": "SynData-Cov",
     "venue": "ICLR 2026 Oral",
+    "venueClean": "ICLR 2026",
+    "honorShort": "Oral",
     "venueTag": "ICLR",
     "year": "2026",
     "pubSort": "2025-10",
@@ -206,6 +239,7 @@ window.PAPERS_DATA = [
       "pubDate": "Oct 2025",
       "title": "High-Dimensional Analysis of Synthetic Data Selection",
       "institution": "Institute of Science and Technology Austria (ISTA)",
+      "teaserPlain": "High-dimensional RMT proof: mean shift is irrelevant, second-order covariance matching is optimal",
       "summaryHtml": "Investigates which statistical properties of synthetic data actually govern downstream generalization when mixed with real data. Using high-dimensional random matrix asymptotics, the authors prove a striking dichotomy: <strong>mean shift has zero impact on test risk</strong> under standard normalization, whereas <strong>matching target covariance is provably optimal</strong>.",
       "takeawayHtml": "<strong>Takeaway:</strong> Stop filtering synthetic data purely for visual fidelity or mean prototype proximity; matching second-order feature covariance transfers cleanly from high-dimensional linear theory to Diffusion/GAN subsets on ResNets and Transformers.",
       "toc": [
@@ -242,6 +276,7 @@ window.PAPERS_DATA = [
       "pubDate": "2025.10",
       "title": "合成数据筛选的高维统计理论分析 (High-Dimensional Analysis of Synthetic Data Selection)",
       "institution": "奥地利科学技术研究所 (ISTA)",
+      "teaserPlain": "高维随机矩阵理论严格证明：合成数据一阶均值偏移无关，二阶特征协方差对齐最优",
       "summaryHtml": "从高维随机矩阵渐近理论出发，剖析真实数据与合成数据混合训练时究竟什么统计性质决定了测试泛化误差。论文严格证明了一个极具反直觉的结论：在常规归一化下，<strong>合成数据的均值偏移完全不影响泛化误差</strong>，而<strong>匹配目标真实分布的协方差矩阵才是理论最优准则</strong>。",
       "takeawayHtml": "<strong>Takeaway：</strong> 筛选生成数据时只盯单样本逼真度或类中心距离是次优的，二阶特征协方差对齐（Covariance Matching）不仅在线性高维区严格最优，迁移到扩散模型与深度网络微调同样简洁强悍。",
       "toc": [
@@ -278,7 +313,10 @@ window.PAPERS_DATA = [
   },
   {
     "slug": "tea-test-time-energy-adaptation",
+    "method": "TEA",
     "venue": "CVPR 2024",
+    "venueClean": "CVPR 2024",
+    "honorShort": "",
     "venueTag": "CVPR",
     "year": "2024",
     "pubSort": "2024-06",
@@ -301,6 +339,7 @@ window.PAPERS_DATA = [
       "pubDate": "Jun 2024",
       "title": "TEA: Test-Time Energy Adaptation",
       "institution": "ICT, Chinese Academy of Sciences · Kuaishou · UCAS",
+      "teaserPlain": "Energy-based reinterpretation of classifier logits & SGLD marginal test energy alignment",
       "summaryHtml": "Reframes discriminative test-time adaptation from an <strong>energy-based generative perspective</strong>. Instead of minimizing prediction entropy alone (which suffers from overconfident miscalibration under covariate shift), TEA reinterprets classifier logits as an <strong>Energy-Based Model</strong> and aligns marginal energy with incoming test data via Contrastive Divergence.",
       "takeawayHtml": "<strong>Takeaway:</strong> Entropy minimization only sharpens decision boundaries $p(y|x)$ blindly, whereas lowering free energy $E_\\theta(x)$ directly equips the classifier with marginal target-distribution perception $p_\\theta(x)$.",
       "toc": [
@@ -337,6 +376,7 @@ window.PAPERS_DATA = [
       "pubDate": "2024.06",
       "title": "TEA：测试时能量自适应 (TEA: Test-Time Energy Adaptation)",
       "institution": "中科院计算所 (ICT, CAS) · 快手科技 · 中国科学院大学",
+      "teaserPlain": "从基于能量的模型（EBM）重构分类器 logits，通过 SGLD 朗之万采样对齐测试域边缘分布",
       "summaryHtml": "跳出传统测试时自适应仅优化条件预测熵 $p(y|x)$ 的局限，创新性地将预训练判别式分类器重构为<strong>基于能量的模型（EBM）</strong>。通过<strong>对比散度与朗之万动力学采样</strong>对齐测试集边缘分布 $p_\\theta(x)$，显著缓解了协变量偏移下的过度自信校准崩溃。",
       "takeawayHtml": "<strong>Takeaway：</strong> 单纯最小化条件熵只是盲目推高预测置信度，而直接压低目标测试样本的自由能 $E_\\theta(x)$ 才能让分类器真正感知目标域的边缘特征分布。",
       "toc": [
@@ -373,7 +413,10 @@ window.PAPERS_DATA = [
   },
   {
     "slug": "sar-stable-tta-dynamic-wild",
+    "method": "SAR",
     "venue": "ICLR 2023 Oral",
+    "venueClean": "ICLR 2023",
+    "honorShort": "Oral",
     "venueTag": "ICLR",
     "year": "2023",
     "pubSort": "2023-05",
@@ -394,6 +437,7 @@ window.PAPERS_DATA = [
       "pubDate": "May 2023",
       "title": "Towards Stable Test-Time Adaptation in Dynamic Wild World",
       "institution": "South China University of Technology (SCUT) · Tencent AI Lab · NUS",
+      "teaserPlain": "Batch-agnostic GN/LN + reliable sample filtering & SAM flat-minima adaptation in wild streams",
       "summaryHtml": "Systematically diagnoses why prior TTA methods silently collapse in realistic <strong>wild test streams</strong> featuring mixed domain shifts, batch size = 1, and online label imbalance. Proposes <strong>SAR (Sharpness-Aware and Reliable)</strong> entropy minimization on batch-agnostic norms with automatic collapse recovery.",
       "takeawayHtml": "<strong>Takeaway:</strong> BatchNorm statistics are toxic under single-sample or imbalanced wild streams; pairing GroupNorm/LayerNorm with high-entropy sample filtering and SAM flat-minima optimization makes online TTA genuinely deployable.",
       "toc": [
@@ -430,6 +474,7 @@ window.PAPERS_DATA = [
       "pubDate": "2023.05",
       "title": "面向动态真实开放世界的稳定测试时自适应 (SAR)",
       "institution": "华南理工大学 (SCUT) · 腾讯 AI Lab · 新加坡国立大学 (NUS)",
+      "teaserPlain": "批次无关归一化（GN/LN）结合低熵可靠样本筛选与 SAM 平坦极小值优化，攻克动态开放流坍缩",
       "summaryHtml": "犀利剖析了传统测试时自适应在真实动态开放场景（<strong>多域混合偏移、单样本小批量、在线类别极度不均衡</strong>）下频繁坍缩的根源。系统性验证了归一化层的影响，并提出结合低熵可靠样本筛选、<strong>锐度感知平坦极小值优化（SAM）</strong>与崩溃自动重置的 SAR 算法。",
       "takeawayHtml": "<strong>Takeaway：</strong> BatchNorm 在单样本或类别偏斜流下必然失效，而换用 GroupNorm / LayerNorm 后必须抑制高噪声大梯度离群样本，将其引导至损失平坦区才能实现长周期稳定在线自适应。",
       "toc": [
@@ -466,7 +511,10 @@ window.PAPERS_DATA = [
   },
   {
     "slug": "tpt-test-time-prompt-tuning-vlm",
+    "method": "TPT",
     "venue": "NeurIPS 2022",
+    "venueClean": "NeurIPS 2022",
+    "honorShort": "",
     "venueTag": "NeurIPS",
     "year": "2022",
     "pubSort": "2022-12",
@@ -489,6 +537,7 @@ window.PAPERS_DATA = [
       "pubDate": "Dec 2022",
       "title": "Test-Time Prompt Tuning for Zero-Shot Generalization in Vision-Language Models",
       "institution": "University of Maryland · NVIDIA · Caltech · ASU",
+      "teaserPlain": "Single-image test-time soft prompt tuning for CLIP via confidence-filtered marginal entropy",
       "summaryHtml": "Pioneers single-instance test-time prompt tuning (<strong>TPT</strong>) for pretrained vision-language models such as CLIP. Given <strong>only a single unlabeled test image</strong> without any training data or batch queue, TPT adapts learnable text context prompts on-the-fly by enforcing prediction consistency across confidence-filtered augmented views.",
       "takeawayHtml": "<strong>Takeaway:</strong> Freezing both vision and text backbones while tuning only soft prompt vectors over top-$\\rho$ low-entropy augmentations unlocks zero-shot adaptation on a single test sample in 1 gradient step.",
       "toc": [
@@ -525,6 +574,7 @@ window.PAPERS_DATA = [
       "pubDate": "2022.12",
       "title": "面向视觉语言模型零样本泛化的测试时提示微调 (TPT)",
       "institution": "马里兰大学 (UMD) · 英伟达 (NVIDIA) · 加州理工 (Caltech) · ASU",
+      "teaserPlain": "单张测试图像多视图置信度筛选与边缘熵最小化，零样本在线微调 CLIP 连续文本提示",
       "summaryHtml": "开创了视觉语言大模型（如 CLIP）上的<strong>单样本测试时提示微调（Test-Time Prompt Tuning）</strong>范式。无需任何标注样本或测试批队列，仅针对<strong>单张无标签测试图像</strong>生成多视角随机增强并筛选低熵高置信视图，通过一步最小化平均边缘预测熵在线定制专属文本提示向量。",
       "takeawayHtml": "<strong>Takeaway：</strong> 冻结双塔主干、仅在置顶低熵增强视图上对轻量级文本软提示做一步边缘熵最小化，既强制了多视角预测一致性，又彻底规避了随机裁剪引入的背景噪声。",
       "toc": [
@@ -561,7 +611,10 @@ window.PAPERS_DATA = [
   },
   {
     "slug": "sharpness-aware-minimization-sam",
+    "method": "SAM",
     "venue": "ICLR 2021",
+    "venueClean": "ICLR 2021",
+    "honorShort": "",
     "venueTag": "ICLR",
     "year": "2021",
     "pubSort": "2020-10",
@@ -583,6 +636,7 @@ window.PAPERS_DATA = [
       "pubDate": "Oct 2020",
       "title": "Sharpness-Aware Minimization for Efficiently Improving Generalization",
       "institution": "Google Research",
+      "teaserPlain": "PAC-Bayes min-max neighborhood sharpness minimization via two-step dual-norm ascent",
       "summaryHtml": "Motivated by a PAC-Bayes generalization bound, SAM formulates training as a min-max objective that simultaneously minimizes empirical loss and <strong>worst-case neighborhood sharpness</strong>, solved efficiently via a dual-norm first-order perturbation and a Hessian-free gradient step.",
       "takeawayHtml": "<strong>Takeaway:</strong> Evaluating the update gradient at the normalized ascent point $\\theta_t + \\rho g_t / \\lVert g_t \\rVert_2$ turns an intractable min-max landscape objective into a clean two-gradient wrapper compatible with any base optimizer.",
       "toc": [
@@ -619,6 +673,7 @@ window.PAPERS_DATA = [
       "pubDate": "2020.10",
       "title": "Sharpness-Aware Minimization (SAM)：同时优化损失与尖锐度",
       "institution": "Google Research",
+      "teaserPlain": "基于 PAC-Bayes 泛化界构造邻域最坏损失极小极大目标，以对偶范数一步上升高效寻优平坦盆地",
       "summaryHtml": "从 PAC-Bayes 泛化上界出发，将参数邻域内的最坏训练损失纳入极小极大优化目标，通过 <strong>Hölder 对偶范数一阶近似扰动</strong> 与 <strong>忽略二阶项的外层梯度近似</strong>，用两次前反向传播同时压低训练损失与局部尖锐度。",
       "takeawayHtml": "<strong>Takeaway：</strong> 先沿归一化梯度爬升固定半径 $\\rho$ 到探测点 $\\tilde\\theta_t = \\theta_t + \\rho g_t / \\lVert g_t \\rVert_2$，再提取该点梯度回到原参数 $\\theta_t$ 更新，以极简的两步机制实现了对平坦低损失盆地的显式偏好。",
       "toc": [
@@ -655,7 +710,10 @@ window.PAPERS_DATA = [
   },
   {
     "slug": "entropy-sgd-wide-valleys",
+    "method": "Entropy-SGD",
     "venue": "ICLR 2017",
+    "venueClean": "ICLR 2017",
+    "honorShort": "",
     "venueTag": "ICLR",
     "year": "2017",
     "pubSort": "2016-11",
@@ -676,6 +734,7 @@ window.PAPERS_DATA = [
       "pubDate": "Nov 2016",
       "title": "Entropy-SGD: Biasing Gradient Descent into Wide Valleys",
       "institution": "UCLA · NYU · Politecnico di Torino · Microsoft Research",
+      "teaserPlain": "Statistical-physics local entropy smoothing via inner-loop SGLD to bias SGD into wide valleys",
       "summaryHtml": "Draws on statistical physics to replace the pointwise empirical loss with <strong>local entropy</strong>, an integral objective that rewards wide, dense clusters of low-loss parameters without computing expensive Hessian spectra, optimized via inner-loop SGLD sampling.",
       "takeawayHtml": "<strong>Takeaway:</strong> Instead of penalizing curvature via second derivatives, smoothing the Gibbs distribution with a Gaussian kernel turns \"wide valley preference\" into a tractable two-loop stochastic optimization algorithm.",
       "toc": [
@@ -708,6 +767,7 @@ window.PAPERS_DATA = [
       "pubDate": "2016.11",
       "title": "Entropy-SGD：让梯度下降偏向宽阔的损失谷",
       "institution": "UCLA · NYU · Politecnico di Torino · Microsoft Research",
+      "teaserPlain": "引入统计物理局部熵（Local Entropy）高斯卷积平滑，以内循环 SGLD 热平均引导参数落入宽坦低谷",
       "summaryHtml": "借鉴统计物理中的<strong>局部熵（Local Entropy）</strong>概念，避免高昂的 Hessian 特征值计算，将参数邻域内低损失解的指数加权体积写为优化目标，并通过内层随机梯度朗之万动力学（SGLD）采样引导参数收敛向宽阔平坦盆地。",
       "takeawayHtml": "<strong>Takeaway：</strong> 用高斯核平滑的局部自由能积分刻画“宽谷体积”，与后来优化邻域最坏扰动的 SAM 构成了平坦极小值优化的两条经典技术路线（积分平均 vs. 极小极大）。",
       "toc": [

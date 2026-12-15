@@ -1,5 +1,8 @@
 ---
 slug: tea-test-time-energy-adaptation
+method: TEA
+teaser_en: "Energy-based reinterpretation of classifier logits & SGLD marginal test energy alignment"
+teaser_zh: "从基于能量的模型（EBM）重构分类器 logits，通过 SGLD 朗之万采样对齐测试域边缘分布"
 venue: CVPR 2024
 venue_tag: CVPR
 year: 2024

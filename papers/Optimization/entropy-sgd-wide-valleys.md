@@ -1,5 +1,8 @@
 ---
 slug: entropy-sgd-wide-valleys
+method: Entropy-SGD
+teaser_en: "Statistical-physics local entropy smoothing via inner-loop SGLD to bias SGD into wide valleys"
+teaser_zh: "引入统计物理局部熵（Local Entropy）高斯卷积平滑，以内循环 SGLD 热平均引导参数落入宽坦低谷"
 venue: ICLR 2017
 venue_tag: ICLR
 year: 2017

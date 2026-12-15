@@ -1,5 +1,8 @@
 ---
 slug: sharpness-aware-minimization-sam
+method: SAM
+teaser_en: "PAC-Bayes min-max neighborhood sharpness minimization via two-step dual-norm ascent"
+teaser_zh: "基于 PAC-Bayes 泛化界构造邻域最坏损失极小极大目标，以对偶范数一步上升高效寻优平坦盆地"
 venue: ICLR 2021
 venue_tag: ICLR
 year: 2021
