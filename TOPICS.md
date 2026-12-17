@@ -1,6 +1,6 @@
 # Topics & Craft Merits in Ray Paper Reading
 
-Generated automatically from `papers/**/*.md` and [`papers/taxonomy.json`](papers/taxonomy.json). Filter across multiple axes interactively on the [Ray Paper Reading Website](https://0917ray.github.io/Ray-Paper-Reading/).
+Generated automatically from `papers/**/*.md` and [`papers/taxonomy.json`](papers/taxonomy.json). Filter across multiple axes interactively on the [Ray Paper Reading Website](https://0917ray.github.io/Ray-Paper-Reading/), or track daily arXiv preprints on [Daily Papers](https://0917ray.github.io/Daily-Paper/).
 
 <a id="tta"></a>
 

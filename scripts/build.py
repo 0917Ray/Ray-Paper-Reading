@@ -36,6 +36,7 @@ ASSETS_DIR = ROOT / "assets"
 ASSETS_UI_DIR = ASSETS_DIR / "ui"
 
 SITE_BASE_URL = "https://0917ray.github.io/Ray-Paper-Reading/"
+DAILY_PAPERS_URL = "https://0917ray.github.io/Daily-Paper/"
 REPO_URL = "https://github.com/0917Ray/Ray-Paper-Reading"
 
 
@@ -849,6 +850,7 @@ def generate_readme(
 
     nav_bar = " · ".join([
         ui.link("nav-explorer", "Interactive Web Explorer ↗", SITE_BASE_URL, weight=600, font_size=16.0),
+        ui.link("nav-daily", "Daily Papers ↗", DAILY_PAPERS_URL, weight=600, font_size=16.0),
         ui.link("nav-cite", "Citation", "#citation", weight=600, font_size=16.0),
         ui.link("nav-topic", "By Topic", "#by-topic", weight=600, font_size=16.0),
         ui.link("nav-merit", "By Merit", "#by-merit", weight=600, font_size=16.0),
@@ -857,6 +859,7 @@ def generate_readme(
         ui.link("nav-contrib", "Contributing", "#contributing--updating", weight=600, font_size=16.0),
     ])
     explorer_inline = ui.link("inline-explorer", "Ray Paper Reading Web Explorer", SITE_BASE_URL, weight=600, font_size=16.0)
+    daily_inline = ui.link("inline-daily-papers", "Daily Papers arXiv Feed", DAILY_PAPERS_URL, weight=600, font_size=16.0)
     topics_doc_inline = ui.link("inline-topics-md", "TOPICS.md", "TOPICS.md", weight=600, font_size=16.0)
     template_inline = ui.link("inline-template-md", "papers/_TEMPLATE.md", "papers/_TEMPLATE.md", weight=500, font_size=14.5, mono=True)
     site_inline = ui.link("inline-website", "interactive reading website", SITE_BASE_URL, weight=500, font_size=16.0)
@@ -873,6 +876,7 @@ def generate_readme(
 <br>
 
 [![Interactive Explorer](https://img.shields.io/badge/Interactive_Explorer-Website_%E2%86%97-971B49?style=flat-square&labelColor=0C1B1C)]({SITE_BASE_URL})
+[![Daily Papers](https://img.shields.io/badge/Daily_Papers-arXiv_Feed_%E2%86%97-02797C?style=flat-square&labelColor=0C1B1C)]({DAILY_PAPERS_URL})
 [![Notes](https://img.shields.io/badge/Notes-Bilingual_%26_LaTeX-02797C?style=flat-square&labelColor=0C1B1C)](#papers-by-year)
 [![GitHub stars](https://img.shields.io/github/stars/0917Ray/Ray-Paper-Reading?style=flat-square&label=Stars&labelColor=0C1B1C&color=004E51)]({REPO_URL}/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/0917Ray/Ray-Paper-Reading?style=flat-square&label=Updated&labelColor=0C1B1C&color=324648)]({REPO_URL}/commits/main)
@@ -901,7 +905,7 @@ If these paper derivations or merit annotations help your research, please consi
 
 ## Browse & Taxonomy
 
-> **Interactive Multi-Axis Filter:** Visit the {explorer_inline} to filter simultaneously across **topics**, **craft merits**, **venues**, and **years**, read full **KaTeX mathematical derivations** with margin notes in **EN / 中文**, and copy verified **BibTeX** in one click.
+> **Interactive Multi-Axis Filter:** Visit the {explorer_inline} to filter simultaneously across **topics**, **craft merits**, **venues**, and **years**, read full **KaTeX mathematical derivations** with margin notes in **EN / 中文**, and copy verified **BibTeX** in one click — or track new daily arXiv preprints on {daily_inline}.
 
 ### By Topic
 
@@ -989,7 +993,7 @@ def generate_topics_md(
     merits_body = "\n\n".join(merit_sections)
     return f"""# Topics & Craft Merits in Ray Paper Reading
 
-Generated automatically from `papers/**/*.md` and [`papers/taxonomy.json`](papers/taxonomy.json). Filter across multiple axes interactively on the [Ray Paper Reading Website]({SITE_BASE_URL}).
+Generated automatically from `papers/**/*.md` and [`papers/taxonomy.json`](papers/taxonomy.json). Filter across multiple axes interactively on the [Ray Paper Reading Website]({SITE_BASE_URL}), or track daily arXiv preprints on [Daily Papers]({DAILY_PAPERS_URL}).
 
 {topics_body}
 

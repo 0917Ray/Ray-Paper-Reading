@@ -57,8 +57,19 @@
   const venueAxisLabelEl = document.getElementById("venue-axis-label");
   const yearAxisLabelEl = document.getElementById("year-axis-label");
   const homeLinkEl = document.getElementById("home-link");
+  const dailyLinkEl = document.getElementById("daily-papers-link");
+  const footerDailyLinkEl = document.getElementById("footer-daily-link");
   const footerHomeLinkEl = document.getElementById("footer-home-link");
   const footerNoteEl = document.getElementById("footer-note");
+
+  if (
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.protocol === "file:"
+  ) {
+    if (homeLinkEl) homeLinkEl.href = "https://0917ray.github.io/";
+    if (footerHomeLinkEl) footerHomeLinkEl.href = "https://0917ray.github.io/";
+  }
 
   let metaCascadeTemplates = Object.create(null);
   let lastMeasuredListWidth = 0;
@@ -483,7 +494,9 @@
     meritAxisLabelEl.textContent = dict.meritAxis;
     venueAxisLabelEl.textContent = dict.venueAxis;
     yearAxisLabelEl.textContent = dict.yearAxis;
+    if (dailyLinkEl) dailyLinkEl.textContent = dict.dailyLink || "Daily Papers";
     if (homeLinkEl && dict.homeLink) homeLinkEl.textContent = dict.homeLink;
+    if (footerDailyLinkEl) footerDailyLinkEl.textContent = dict.footerDailyLink || "Daily Papers";
     if (footerHomeLinkEl && dict.footerHomeLink) footerHomeLinkEl.textContent = dict.footerHomeLink;
     footerNoteEl.textContent = dict.footerNote;
 

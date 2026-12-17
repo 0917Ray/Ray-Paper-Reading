@@ -44,6 +44,8 @@ window.SITE_I18N = {
     "copyBibtex": "Copy BibTeX",
     "copiedBibtex": "Copied BibTeX",
     "homeLink": "← Homepage",
+    "dailyLink": "Daily Papers",
+    "footerDailyLink": "Daily Papers",
     "footerHomeLink": "FANG Changrui · Homepage",
     "footerNote": "Ray Paper Reading"
   },
@@ -90,6 +92,8 @@ window.SITE_I18N = {
     "copyBibtex": "复制 BibTeX",
     "copiedBibtex": "已复制 BibTeX",
     "homeLink": "← 个人主页",
+    "dailyLink": "每日论文",
+    "footerDailyLink": "每日论文速递",
     "footerHomeLink": "方昌瑞 · 个人主页",
     "footerNote": "Ray 论文精读"
   }
